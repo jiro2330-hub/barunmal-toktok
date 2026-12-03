@@ -27,6 +27,8 @@ OUT_PATH = os.path.join(BASE, "stdict_pairs.json")
 DELAY = 0.25  # 호출 간격(초)
 
 PAIR_RE = re.compile(r"[‘'\"“]([^’'\"”]+)[’'\"”]\s*의\s*잘못")
+# 실제 사전 형식: 틀린 표기의 뜻풀이가 "→ 며칠." 처럼 바른 표기를 가리킴
+ARROW_RE = re.compile(r"^\s*→\s*([^.\s][^.]*?)\s*\.?\s*$")
 
 calls = 0
 log_f = open(LOG_PATH, "w", encoding="utf-8")
@@ -73,6 +75,8 @@ def parse_items(text):
     try:
         data = json.loads(text)
     except json.JSONDecodeError:
+        if not text.strip():
+            return [], None  # 결과가 없으면 빈 응답이 옴
         return [], "JSON 아님: " + text[:200]
     if isinstance(data, dict) and "error" in data:
         return [], "API 오류: " + json.dumps(data["error"], ensure_ascii=False)
@@ -101,7 +105,7 @@ def extract_pairs(items):
         word = clean_word(str(it.get("word", "")))
         for s in senses_of(it):
             d = str(s.get("definition", ""))
-            m = PAIR_RE.search(d)
+            m = ARROW_RE.match(d) or PAIR_RE.search(d)
             if m and word:
                 right = clean_word(m.group(1))
                 if right and right != word:
@@ -131,30 +135,30 @@ def main():
         return
     log(f"기본 검색 성공: '며칠' 결과 {len(items)}건")
 
-    # 2) 뜻풀이 검색이 되는 target 번호 찾기 (문서가 불확실해서 직접 시험)
-    best = None
-    for t in range(1, 13):
-        text = call(key, q="잘못", advanced="y", method="include", target=t, num=100, start=1)
-        with open(os.path.join(RAW_DIR, f"probe_target_{t}.json"), "w", encoding="utf-8") as f:
-            f.write(text or "")
+    # 2) 뜻풀이(target=8)에서 '→' 로 시작하는 항목 찾기 (probe 결과로 확인한 방식)
+    target, query = 8, "→"
+    text = call(key, q=query, advanced="y", method="start", target=target, num=100, start=1)
+    with open(os.path.join(RAW_DIR, "probe_arrow.json"), "w", encoding="utf-8") as f:
+        f.write(text or "")
+    items, err = parse_items(text)
+    log(f"'→' 검색 시험: 결과 {len(items)}건, 짝 {len(extract_pairs(items))}건" + (f" ({err})" if err else ""))
+    method = "start"
+    if not extract_pairs(items):
+        method = "include"
+        text = call(key, q=query, advanced="y", method=method, target=target, num=100, start=1)
         items, err = parse_items(text)
-        pairs = extract_pairs(items)
-        log(f"target={t}: 결과 {len(items)}건, '○○의 잘못' {len(pairs)}건" + (f" ({err})" if err else ""))
-        if pairs and (best is None or len(pairs) > best[1]):
-            best = (t, len(pairs))
-
-    if not best:
-        log("[중단] 뜻풀이 검색 방법을 찾지 못했습니다. stdict_raw 폴더를 Claude에게 보여 주세요.")
-        return
-    target = best[0]
-    log(f"뜻풀이 검색 target = {target} 로 수집 시작")
+        log(f"'→' 포함 검색 시험: 결과 {len(items)}건, 짝 {len(extract_pairs(items))}건")
+        if not extract_pairs(items):
+            log("[중단] '→' 검색으로 틀린 표기를 찾지 못했습니다. stdict_raw/probe_arrow.json 을 Claude에게 보여 주세요.")
+            return
+    log(f"수집 시작 (target={target}, method={method}, q='{query}')")
 
     # 3) 전체 수집 (start 가 쪽 번호인지 시작 위치인지 몰라 중복으로 판별)
     all_pairs, seen = [], set()
     total_hint = None
     page = 1
     while page <= 1000:
-        text = call(key, q="잘못", advanced="y", method="include", target=target, num=100, start=page)
+        text = call(key, q=query, advanced="y", method=method, target=target, num=100, start=page)
         items, err = parse_items(text)
         if err:
             log(f"  page {page}: {err}")

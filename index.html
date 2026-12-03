@@ -127,8 +127,8 @@ strong { font-weight: 800; }
 .theme-emoji { font-size: var(--fs-15); margin-bottom: 6px; }
 .theme-name { font-size: var(--fs-10); font-weight: 800; color: var(--s800); }
 .theme-sub { font-size: var(--fs-9); color: var(--s500); margin-top: 2px; }
-.theme-btn.survival { grid-column: span 2; background: linear-gradient(135deg, var(--a50), #fff7ed); border-color: var(--a200); display: flex; align-items: center; gap: 12px; }
-.theme-btn.survival .theme-emoji { margin: 0; }
+.theme-btn.survival { background: linear-gradient(135deg, var(--a50), #fff7ed); border-color: var(--a200); }
+.theme-btn.survival .theme-emoji { margin-bottom: 6px; }
 .theme-btn.survival .theme-name { color: var(--a900); }
 .theme-btn.survival .theme-sub { color: var(--a700); }
 .tip-card { cursor: pointer; }
@@ -199,6 +199,9 @@ strong { font-weight: 800; }
 .u.done-plain { cursor: default; }
 .u.done-plain:hover { background: none; }
 .strike { text-decoration: line-through; opacity: .6; font-weight: 600; margin-right: 3px; }
+.para-break { display: block; height: 14px; }
+.seg-mini { margin: 0 0 10px; padding: 3px; }
+.seg-mini button { flex: none; padding: 5px 10px; }
 .proof-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .proof-stats div { background: var(--s50); border: 1px solid var(--s200); border-radius: 14px; padding: 10px 6px; text-align: center; }
 .proof-stats b { display: block; font-size: var(--fs-13); font-weight: 800; }
@@ -320,11 +323,16 @@ const pointLevel = pid => Math.min(...POINTS[pid].map(q => q.level || 2));
 const INTERVALS = [1, 1, 3, 7, 21];
 const MASTER_BOX = 3;
 
+/* 홈 테마: 문제의 유형(tag)·상황(cat)으로 묶음. 한 문제가 두 테마에 들어갈 수 있음 */
+const SPELL_TAGS = ['잘못 쓰는 말', '되/돼', '안/않', '왠/웬', '사이시옷', '-이/-히'];
 const CATEGORIES = {
-  business: { name: '직장인 비즈니스', sub: '메일·보고서 실수 방지', emoji: '💼', title: '직장인 비즈니스 필수편' },
-  daily:    { name: '일상·카톡 표현', sub: '되/돼, 안/않, 왠/웬', emoji: '💬', title: '일상·카톡 표현' },
-  spacing:  { name: '띄어쓰기 정복', sub: '의존 명사·조사 구분', emoji: '📏', title: '띄어쓰기 정복' },
-  spelling: { name: '표기·사이시옷', sub: '깻잎, 횟수, 곰곰이', emoji: '✏️', title: '표기·사이시옷' }
+  business: { name: '직장인 비즈니스', sub: '메일·보고서 실수 방지', emoji: '💼', title: '직장인 비즈니스 필수편', match: q => q.cat === 'business' },
+  spell:    { name: '자주 틀리는 표기', sub: '되/돼, 며칠, 깻잎', emoji: '✏️', title: '자주 틀리는 표기', match: q => SPELL_TAGS.includes(q.tag) },
+  confuse:  { name: '헷갈리는 말', sub: '결재/결제, 맞히다/맞추다', emoji: '🔀', title: '헷갈리는 말 구별', match: q => q.tag === '헷갈리는 말' },
+  spacing:  { name: '띄어쓰기 정복', sub: '의존 명사·조사 구분', emoji: '📏', title: '띄어쓰기 정복', match: q => q.tag === '띄어쓰기' },
+  loan:     { name: '외래어 표기', sub: '케이크, 콘텐츠, 뷔페', emoji: '🌐', title: '외래어 표기', match: q => q.tag === '외래어' },
+  idiom:    { name: '사자성어', sub: '풍비박산, 일사불란', emoji: '📜', title: '자주 틀리는 사자성어', match: q => q.tag === '사자성어' },
+  manner:   { name: '말하기 예절', sub: '있으시다, 오세요, 우리나라', emoji: '🙇', title: '말하기 예절', match: q => q.tag === '높임말' }
 };
 const SESSION_SIZE = 10;
 const SURVIVAL_LIVES = 3;
@@ -353,6 +361,7 @@ const DEFAULT_STATE = {
   streak: { days: 0, lastDate: null },
   stats: { solved: 0, correct: 0, xp: 0, survivalBest: 0 },
   dailyDone: null,      // 오늘의 10문제를 끝낸 날짜
+  proofLong: false,     // 실전 교정 긴 문단 선택
   daily: null,          // { date, ids, reviewIds } 오늘 세트 (하루 동안 고정)
   points: {},           // { [pointId]: { box, due, seen, wrong, last, lastQ } }
   wrongAnswers: {},     // { [id]: { wrongCount, lastWrongAt, resolved } }
@@ -596,7 +605,7 @@ function startSession({ mode, category = null, ids = null, title }) {
     reviewPoints = set.reviewPoints || [];
   }
   else if (ids) pool = ids.map(id => Q_BY_ID[id]).filter(Boolean);
-  else if (mode === 'category') pool = QUESTIONS.filter(q => q.cat === category);
+  else if (mode === 'category') pool = QUESTIONS.filter(CATEGORIES[category] ? CATEGORIES[category].match : q => q.cat === category);
   else pool = QUESTIONS;
 
   if (pool.length === 0) { showToast('풀 수 있는 문제가 없습니다.'); return; }
@@ -605,7 +614,14 @@ function startSession({ mode, category = null, ids = null, title }) {
   if (mode === 'daily' || mode === 'retry') picked = pool;
   else if (mode === 'survival') picked = onePerPoint(pool);
   else if (mode === 'review' || mode === 'bookmark') picked = shuffle(pool).slice(0, SESSION_SIZE);
-  else picked = onePerPoint(pool).slice(0, SESSION_SIZE);
+  else {
+    picked = onePerPoint(pool).slice(0, SESSION_SIZE);
+    // 포인트가 10개보다 적은 테마(사자성어, 말하기 예절 등)는 같은 포인트의 다른 예문으로 채움
+    if (picked.length < SESSION_SIZE) {
+      const rest = shuffle(pool.filter(q => !picked.includes(q)));
+      picked = picked.concat(rest.slice(0, SESSION_SIZE - picked.length));
+    }
+  }
 
   session = {
     mode, title, newlyMastered: [],
@@ -877,7 +893,7 @@ function renderHome() {
 
       <section>
         <div class="row between">
-          <h3 class="sec-title">상황별 집중 학습</h3>
+          <h3 class="sec-title">테마별 학습</h3>
           <span class="cap muted" style="margin-bottom:10px">전체 ${QUESTIONS.length}문제</span>
         </div>
         <div class="grid2">
@@ -885,13 +901,13 @@ function renderHome() {
             <button class="theme-btn" onclick="startSession({ mode: 'category', category: '${key}', title: '${c.title}' })">
               <div class="theme-emoji">${c.emoji}</div>
               <div class="theme-name">${c.name}</div>
-              <div class="theme-sub">${c.sub} · ${QUESTIONS.filter(q => q.cat === key).length}문제</div>
+              <div class="theme-sub">${c.sub} · ${QUESTIONS.filter(c.match).length}문제</div>
             </button>`).join('')}
           <button class="theme-btn survival" onclick="startSession({ mode: 'survival', title: '서바이벌' })">
             <div class="theme-emoji">⏱️</div>
             <div>
               <div class="theme-name">서바이벌 챌린지</div>
-              <div class="theme-sub">문제당 ${SURVIVAL_SECONDS}초 · 목숨 ${SURVIVAL_LIVES}개 · 최고 기록 ${state.stats.survivalBest}개</div>
+              <div class="theme-sub">${SURVIVAL_SECONDS}초 · 목숨 ${SURVIVAL_LIVES}개 · 최고 ${state.stats.survivalBest}개</div>
             </div>
           </button>
         </div>
@@ -901,7 +917,10 @@ function renderHome() {
       <section>
         <div class="row between">
           <h3 class="sec-title">✍️ 실전 교정</h3>
-          <span class="cap muted" style="margin-bottom:10px">문단 속 틀린 곳 찾기</span>
+          <div class="seg seg-mini">
+            <button class="${state.proofLong ? '' : 'on'}" onclick="setProofLong(false)">짧게 · 3~4곳</button>
+            <button class="${state.proofLong ? 'on' : ''}" onclick="setProofLong(true)">길게 · 6~8곳</button>
+          </div>
         </div>
         <div class="grid2">
           ${SCENES.map(sc => `
@@ -1289,19 +1308,35 @@ function weightedPick(list, weightOf) {
   return list[list.length - 1];
 }
 
-function buildPassage(scene) {
+/** 짧은 문단: 칸마다 1문장, 틀린 곳 3~4 / 긴 문단: 칸마다 2문장(8문장), 틀린 곳 6~8 */
+function buildPassage(scene, long = false) {
+  const perSlot = long ? 2 : 1;
+  const minMarks = long ? 6 : 3;
+  const sentWeight = s => 1 + parseSentence(s).filter(p => p.t === 'mark').reduce((a, p) => a + pointWeight(p.point), 0);
   let best = null;
   for (let attempt = 0; attempt < 40; attempt++) {
-    const sents = scene.slots.map(slot => weightedPick(slot.sentences, s =>
-      1 + parseSentence(s).filter(p => p.t === 'mark').reduce((a, p) => a + pointWeight(p.point), 0)));
+    const groups = scene.slots.map(slot => {
+      const pool = [...slot.sentences];
+      const picked = [];
+      for (let k = 0; k < perSlot && pool.length; k++) {
+        const s = weightedPick(pool, sentWeight);
+        picked.push(s);
+        pool.splice(pool.indexOf(s), 1);
+      }
+      // 같은 칸 안에서는 원래 적힌 순서대로 (글 흐름 유지)
+      return picked.sort((a, b) => slot.sentences.indexOf(a) - slot.sentences.indexOf(b));
+    });
     const pieces = [];
-    sents.forEach((s, i) => { if (i) pieces.push({ t: 'text', s: ' ' }); pieces.push(...parseSentence(s)); });
+    groups.forEach((g, gi) => g.forEach((s, si) => {
+      if (gi || si) pieces.push({ t: 'text', s: long && gi === Math.ceil(groups.length / 2) && si === 0 ? '\n' : ' ' });
+      pieces.push(...parseSentence(s));
+    }));
     const marks = pieces.filter(p => p.t === 'mark');
     if (!best || marks.length > best.marks.length) best = { pieces, marks };
-    if (marks.length >= 3) break;
+    if (marks.length >= minMarks + 1) break;
   }
   const { pieces, marks } = best;
-  const want = Math.min(marks.length, Math.random() < 0.5 ? 3 : 4);
+  const want = Math.min(marks.length, long ? 6 + Math.floor(Math.random() * 3) : (Math.random() < 0.5 ? 3 : 4));
   const pool = [...marks];
   for (let k = 0; k < want; k++) {
     const m = weightedPick(pool, x => pointWeight(x.point));
@@ -1367,14 +1402,20 @@ function explainFor(mark) {
   return best;
 }
 
-function startProof(sceneId) {
+function setProofLong(v) {
+  state.proofLong = !!v;
+  saveState();
+  if (screen === 'HOME') renderHome();
+}
+
+function startProof(sceneId, long = state.proofLong) {
   stopTimer();
   hideSheet();
   const scene = SCENES.find(s => s.id === sceneId) || SCENES[Math.floor(Math.random() * SCENES.length)];
   if (!scene) { showToast('실전 교정 문장이 없습니다.'); return; }
-  const items = buildPassage(scene);
+  const items = buildPassage(scene, long);
   proof = {
-    scene, items, falseAlarms: 0, misread: new Set(), done: false, newlyMastered: [],
+    scene, items, long, falseAlarms: 0, misread: new Set(), done: false, newlyMastered: [],
     total: items.filter(u => u.mark && u.mark.corrupt).length
   };
   screen = 'PROOF';
@@ -1449,7 +1490,7 @@ function renderProofHeader(h) {
   h.innerHTML = `
     <div class="row between" style="margin-bottom:10px">
       <button class="icon-btn" onclick="navigateTo('HOME')" aria-label="그만하기" style="margin-left:-6px">${ICON_X}</button>
-      <span class="sm" style="font-weight:800;color:var(--s600)">✍️ 실전 교정 · ${esc(proof.scene.name)}</span>
+      <span class="sm" style="font-weight:800;color:var(--s600)">✍️ 실전 교정 · ${esc(proof.scene.name)}${proof.long ? ' (긴 문단)' : ''}</span>
       <span style="width:32px"></span>
     </div>
     <div class="row gap12">
@@ -1465,7 +1506,7 @@ function renderProof() {
   const done = proof.done;
 
   const html = proof.items.map((u, i) => {
-    if (u.space) return u.space;
+    if (u.space) return u.space.includes('\n') ? '<span class="para-break"></span>' : u.space;
     let cls = 'u', body = esc(unitText(u, shownForm(u)));
     if (u.state === 'fixed') { cls += ' fixed'; body = esc(unitText(u, u.mark.correct)); }
     else if (u.state === 'wrongfix') { cls += ' wrongfix'; body = `<span class="strike">${esc(u.mark.shown)}</span>` + esc(unitText(u, u.mark.correct)); }
@@ -1535,8 +1576,9 @@ function renderProof() {
       </section>
 
       <div class="stack-sm">
-        <button class="btn btn-indigo" onclick="startProof('${proof.scene.id}')">${esc(proof.scene.name)} 문단 하나 더 ✍️</button>
-        <button class="btn btn-soft" onclick="startProof()">다른 상황으로</button>
+        <button class="btn btn-indigo" onclick="startProof('${proof.scene.id}', ${proof.long})">${esc(proof.scene.name)} ${proof.long ? '긴 ' : ''}문단 하나 더 ✍️</button>
+        <button class="btn btn-soft" onclick="startProof('${proof.scene.id}', ${!proof.long})">${proof.long ? '짧은' : '긴'} 문단으로 풀어 보기</button>
+        <button class="btn btn-soft" onclick="startProof(null, ${proof.long})">다른 상황으로</button>
       </div>
     </div>`;
 }
