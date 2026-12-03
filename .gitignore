@@ -1,0 +1,19 @@
+# 인증키 (절대 올리지 않음)
+api_key.txt
+*.key
+.env
+
+# 사전 수집 중간 결과·로그
+stdict_raw/
+collect_log.txt
+probe_log.txt
+stdict_pairs.json
+
+# 파이썬
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
