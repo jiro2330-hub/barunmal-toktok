@@ -1213,7 +1213,113 @@ window.QUESTIONS = [
   {"id": "zb14", "point": "hae", "cat": "daily", "tag": "잘못 쓰는 말", "level": 3, "source": "manual", "text": "시장에서 산 {}으로 떡을 만들었다.", "options": ["해쑥", "햇쑥"], "answer": "해쑥", "rule": "'그해에 난'을 뜻하는 말은 '햇-'이 기본이고, 뒤가 된소리·거센소리면 '해-'로 적습니다(햇감자, 햇과일 / 해콩, 해쑥).", "tip": "뒤가 된소리 'ㅆ'이라 사이시옷 없이 '해-'입니다.", "example": "해콩으로 두부를 만들었다."},
   {"id": "zb15", "point": "munhae", "cat": "business", "tag": "헷갈리는 말", "level": 2, "source": "manual", "text": "보고서 마감은 {}, 즉 오늘까지입니다.", "options": ["금일", "명일"], "answer": "금일", "rule": "'금일(今日)'은 오늘, '명일(明日)'은 내일입니다.", "tip": "'금일'을 금요일로 오해하지 않도록 주의합니다.", "example": "금일 휴업"},
   {"id": "zb16", "point": "munhae", "cat": "daily", "tag": "헷갈리는 말", "level": 1, "source": "manual", "text": "월요일부터 수요일까지 {}을 쉬었다.", "options": ["사흘", "나흘"], "answer": "사흘", "rule": "'사흘'은 3일, '나흘'은 4일입니다.", "tip": "'사흘'의 '사'를 숫자 4로 오해하기 쉽습니다.", "example": "사흘 밤낮을 새웠다."},
-  {"id": "zb17", "point": "munhae", "cat": "business", "tag": "헷갈리는 말", "level": 1, "source": "manual", "text": "목요일부터 일요일까지 {} 동안 출장을 간다.", "options": ["나흘", "사흘"], "answer": "나흘", "rule": "'나흘'은 4일입니다(하루, 이틀, 사흘, 나흘, 닷새).", "tip": "'사흘'은 3일입니다.", "example": "나흘 만에 돌아왔다."}
+  {"id": "zb17", "point": "munhae", "cat": "business", "tag": "헷갈리는 말", "level": 1, "source": "manual", "text": "목요일부터 일요일까지 {} 동안 출장을 간다.", "options": ["나흘", "사흘"], "answer": "나흘", "rule": "'나흘'은 4일입니다(하루, 이틀, 사흘, 나흘, 닷새).", "tip": "'사흘'은 3일입니다.", "example": "나흘 만에 돌아왔다."},
+
+  /* ───────── 23차 추가: 외래어 보강 ───────── */
+  {"id": "zc01", "point": "loan-work4", "cat": "business", "tag": "외래어", "level": 2, "source": "manual", "text": "이번 광고의 {} 고객층은 대학생이다.", "options": ["타깃", "타겟"], "answer": "타깃", "rule": "영어 target은 '타깃'으로 적습니다.", "tip": "'타겟'은 틀린 표기입니다.", "example": "타깃 시장을 정했다."},
+  {"id": "zc02", "point": "loan-work4", "cat": "business", "tag": "외래어", "level": 2, "source": "manual", "text": "고객 만족도 {} 조사를 했다.", "options": ["앙케트", "앙케이트"], "answer": "앙케트", "rule": "프랑스어 enquête에서 온 말로 '앙케트'로 적습니다.", "tip": "'앙케이트'는 틀린 표기입니다. 우리말 '설문 조사'로 써도 좋습니다.", "example": "앙케트 결과를 발표했다."},
+  {"id": "zc03", "point": "loan-work4", "cat": "daily", "tag": "외래어", "level": 2, "source": "manual", "text": "그 가수는 공연 {}가 다양하다.", "options": ["레퍼토리", "레파토리"], "answer": "레퍼토리", "rule": "공연할 수 있는 곡목은 '레퍼토리(repertory)'입니다.", "tip": "'레파토리'는 틀린 표기입니다.", "example": "새 레퍼토리를 준비했다."},
+  {"id": "zc04", "point": "loan-work4", "cat": "daily", "tag": "외래어", "level": 2, "source": "manual", "text": "진로 {}와 상담했다.", "options": ["카운슬러", "카운셀러"], "answer": "카운슬러", "rule": "영어 counselor는 '카운슬러'로 적습니다.", "tip": "'카운셀러'는 틀린 표기입니다.", "example": "학교 카운슬러를 찾아갔다."},
+  {"id": "zc05", "point": "loan-life3", "cat": "daily", "tag": "외래어", "level": 1, "source": "manual", "text": "사진을 찍을 때 {}를 터뜨렸다.", "options": ["플래시", "플래쉬"], "answer": "플래시", "rule": "영어 flash는 '플래시'로 적습니다.", "tip": "끝의 'sh'는 '시'로 적어 '플래쉬, 후레쉬'는 틀린 표기입니다.", "example": "휴대폰 플래시를 켰다."},
+  {"id": "zc06", "point": "loan-life3", "cat": "daily", "tag": "외래어", "level": 1, "source": "manual", "text": "퇴근길에 {}에 들렀다.", "options": ["슈퍼마켓", "수퍼마켓"], "answer": "슈퍼마켓", "rule": "영어 supermarket은 '슈퍼마켓'으로 적습니다.", "tip": "'수퍼마켓, 수퍼'는 틀린 표기입니다.", "example": "동네 슈퍼에서 우유를 샀다."},
+  {"id": "zc07", "point": "loan-life3", "cat": "daily", "tag": "외래어", "level": 2, "source": "manual", "text": "거리마다 크리스마스 {}이 울려 퍼졌다.", "options": ["캐럴", "캐롤"], "answer": "캐럴", "rule": "영어 carol은 '캐럴'로 적습니다.", "tip": "'캐롤'은 틀린 표기입니다.", "example": "캐럴을 함께 불렀다."},
+  {"id": "zc08", "point": "loan-life3", "cat": "daily", "tag": "외래어", "level": 1, "source": "manual", "text": "쌀쌀해서 {}을 걸쳤다.", "options": ["카디건", "가디건"], "answer": "카디건", "rule": "영어 cardigan은 '카디건'으로 적습니다.", "tip": "'가디건'은 틀린 표기입니다.", "example": "니트 카디건을 샀다."},
+  {"id": "zc09", "point": "loan-food4", "cat": "daily", "tag": "외래어", "level": 2, "source": "manual", "text": "진한 {} 한 잔을 마셨다.", "options": ["에스프레소", "익스프레소"], "answer": "에스프레소", "rule": "이탈리아어 espresso는 '에스프레소'로 적습니다.", "tip": "영어 express와 헷갈린 '익스프레소'는 틀린 표기입니다.", "example": "에스프레소에 물을 부으면 아메리카노다."},
+  {"id": "zc10", "point": "loan-food4", "cat": "daily", "tag": "외래어", "level": 2, "source": "manual", "text": "우유를 넣은 {}를 주문했다.", "options": ["카페라테", "카페라떼"], "answer": "카페라테", "rule": "이탈리아어 caffè latte는 '카페라테'로 적습니다.", "tip": "외래어는 된소리로 적지 않는 것이 원칙이라 '라떼'는 틀린 표기입니다.", "example": "녹차 라테를 마셨다."},
+  {"id": "zc11", "point": "loan-food4", "cat": "daily", "tag": "외래어", "level": 2, "source": "manual", "text": "딸기 {}를 시켰다.", "options": ["셰이크", "쉐이크"], "answer": "셰이크", "rule": "영어 shake는 '셰이크'로 적습니다.", "tip": "'sh' 소리 뒤 모음은 '셰, 샤, 쇼'로 적어 '쉐이크'는 틀린 표기입니다.", "example": "바나나 셰이크"},
+  {"id": "zc12", "point": "loan-food4", "cat": "daily", "tag": "외래어", "level": 1, "source": "manual", "text": "아침으로 채소 {}를 먹었다.", "options": ["샐러드", "사라다"], "answer": "샐러드", "rule": "영어 salad는 '샐러드'로 적습니다.", "tip": "일본식 발음을 따른 '사라다'는 틀린 표기입니다.", "example": "과일 샐러드를 만들었다."},
+  {"id": "zc13", "point": "loan-etc4", "cat": "daily", "tag": "외래어", "level": 2, "source": "manual", "text": "가방에 귀여운 {}를 달았다.", "options": ["배지", "뱃지"], "answer": "배지", "rule": "영어 badge는 '배지'로 적습니다.", "tip": "받침 'ㅅ'을 넣은 '뱃지'는 틀린 표기입니다.", "example": "명찰 배지를 받았다."},
+  {"id": "zc14", "point": "loan-etc4", "cat": "business", "tag": "외래어", "level": 2, "source": "manual", "text": "비둘기는 평화의 {}이다.", "options": ["심벌", "심볼"], "answer": "심벌", "rule": "영어 symbol은 '심벌'로 적습니다.", "tip": "'심볼'은 틀린 표기입니다(심벌마크).", "example": "회사 심벌을 새로 만들었다."},
+  {"id": "zc15", "point": "loan-etc4", "cat": "daily", "tag": "외래어", "level": 2, "source": "manual", "text": "그런 {} 같은 소리는 그만해라.", "options": ["난센스", "넌센스"], "answer": "난센스", "rule": "영어 nonsense는 '난센스'로 적습니다.", "tip": "'넌센스'는 틀린 표기입니다.", "example": "난센스 퀴즈를 풀었다."},
+  {"id": "zc16", "point": "loan-etc4", "cat": "daily", "tag": "외래어", "level": 1, "source": "manual", "text": "어깨 {}를 받았다.", "options": ["마사지", "맛사지"], "answer": "마사지", "rule": "영어 massage는 '마사지'로 적습니다.", "tip": "받침 'ㅅ'을 넣은 '맛사지'는 틀린 표기입니다.", "example": "발 마사지를 받았다."},
+
+  /* ───────── 24차 추가: 사자성어·말하기 예절·자주 틀리는 표기 ───────── */
+  {"id": "zd01", "point": "idiom11", "cat": "daily", "tag": "사자성어", "level": 2, "source": "manual", "text": "{} 타국에서 홀로 명절을 보냈다.", "options": ["이역만리", "이억만리"], "answer": "이역만리", "rule": "다른 나라의 아주 먼 곳은 '이역만리(異域萬里)'입니다.", "tip": "'지경 역(域)'이라 '억'이 아닙니다.", "example": "이역만리 낯선 땅"},
+  {"id": "zd02", "point": "idiom11", "cat": "daily", "tag": "사자성어", "level": 2, "source": "manual", "text": "그는 {} 떨어진 고향을 그리워했다.", "options": ["이역만리", "이억만리"], "answer": "이역만리", "rule": "다른 나라의 아주 먼 곳은 '이역만리(異域萬里)'입니다.", "tip": "'다를 이(異), 지경 역(域)', 곧 다른 나라 땅이라는 뜻입니다.", "example": "이역만리에서 온 편지"},
+  {"id": "zd03", "point": "idiom11", "cat": "business", "tag": "사자성어", "level": 3, "source": "manual", "text": "그 제안은 비용과 품질을 함께 노린 {}이었다.", "options": ["양수겸장", "양수겹장"], "answer": "양수겸장", "rule": "장기에서 두 말이 한꺼번에 장군을 부르는 것, 곧 한 번에 두 가지를 노리는 것은 '양수겸장(兩手兼將)'입니다.", "tip": "'겸할 겸(兼)'이라 '겹'이 아닙니다.", "example": "양수겸장의 묘수"},
+  {"id": "zd04", "point": "idiom11", "cat": "daily", "tag": "사자성어", "level": 2, "source": "manual", "text": "차가 아슬아슬하게 비켜 가서 {}했다.", "options": ["십년감수", "십년감소"], "answer": "십년감수", "rule": "수명이 십 년 줄 만큼 몹시 놀랐다는 뜻의 '십년감수(十年減壽)'입니다.", "tip": "'목숨 수(壽)'라 '감소(減少)'와 다른 말입니다.", "example": "큰일 날 뻔해 십년감수했다."},
+  {"id": "zd05", "point": "nopim-dongsa2", "cat": "daily", "tag": "높임말", "level": 1, "source": "manual", "text": "(잠자리에 드시는 할머니께) 할머니, 안녕히 {}.", "options": ["주무세요", "자세요"], "answer": "주무세요", "rule": "웃어른이 자는 것은 '주무시다'로 높여 말합니다.", "tip": "'자세요'는 '-시-'만 붙어 높임이 부족합니다.", "example": "할아버지께서 주무신다."},
+  {"id": "zd06", "point": "nopim-dongsa2", "cat": "daily", "tag": "높임말", "level": 1, "source": "manual", "text": "할아버지께서는 작년에 {}.", "options": ["돌아가셨다", "죽으셨다"], "answer": "돌아가셨다", "rule": "웃어른이 세상을 떠난 것은 '돌아가시다'로 높여 말합니다.", "tip": "'죽다'에 '-시-'만 붙인 '죽으셨다'는 어울리지 않습니다.", "example": "할머니께서 돌아가신 지 3년이 되었다."},
+  {"id": "zd07", "point": "nopim-dongsa2", "cat": "daily", "tag": "높임말", "level": 1, "source": "manual", "text": "선생님 {}을 잘 새겨들어라.", "options": ["말씀", "말"], "answer": "말씀", "rule": "웃어른의 말은 '말씀'으로 높입니다.", "tip": "자기 말을 낮출 때도 '말씀'을 씁니다(제가 말씀드리겠습니다).", "example": "부모님 말씀을 따랐다."},
+  {"id": "zd08", "point": "nopim-dongsa2", "cat": "daily", "tag": "높임말", "level": 1, "source": "manual", "text": "(어머니께) 과일 좀 {}.", "options": ["드세요", "먹으세요"], "answer": "드세요", "rule": "웃어른이 먹는 것은 '드시다, 잡수시다'로 높입니다.", "tip": "'먹으세요'는 '-시-'만 붙어 높임이 부족합니다.", "example": "아버지, 저녁 드세요."},
+  {"id": "zd09", "point": "daily-words15", "cat": "daily", "tag": "잘못 쓰는 말", "level": 2, "source": "manual", "text": "어디서 {} 이야기인지 모르겠다.", "options": ["주워들은", "줏어들은"], "answer": "주워들은", "rule": "남에게서 얻어들은 것은 '주워듣다'입니다.", "tip": "'줍다'의 활용형 '주워'를 살려 적습니다.", "example": "주워들은 지식"},
+  {"id": "zd10", "point": "daily-words15", "cat": "daily", "tag": "잘못 쓰는 말", "level": 1, "source": "manual", "text": "공원의 {} 아래에서 사진을 찍었다.", "options": ["벚나무", "벗나무"], "answer": "벚나무", "rule": "벚꽃이 피는 나무는 '벚나무'입니다.", "tip": "'벚'의 받침은 'ㅈ'입니다(벚꽃).", "example": "벚나무 길을 걸었다."},
+  {"id": "zd11", "point": "daily-words15", "cat": "daily", "tag": "잘못 쓰는 말", "level": 2, "source": "manual", "text": "우리 {}가 벌써 학교에 들어갔다.", "options": ["딸내미", "딸래미"], "answer": "딸내미", "rule": "딸을 귀엽게 이르는 말은 '딸내미'입니다.", "tip": "'딸래미'는 틀린 표기입니다(아들내미).", "example": "딸내미가 그린 그림"},
+  {"id": "zd12", "point": "daily-words15", "cat": "daily", "tag": "잘못 쓰는 말", "level": 2, "source": "manual", "text": "고기를 {}에 꿰어 구웠다.", "options": ["꼬챙이", "꼬창이"], "answer": "꼬챙이", "rule": "가늘고 길쭉하며 끝이 뾰족한 막대는 '꼬챙이'입니다.", "tip": "'꼬창이'는 틀린 표기입니다.", "example": "꼬챙이로 불씨를 뒤적였다."},
+  {"id": "zd13", "point": "daily-words16", "cat": "daily", "tag": "잘못 쓰는 말", "level": 2, "source": "manual", "text": "마을 골목이 {} 정취를 풍긴다.", "options": ["예스러운", "옛스러운"], "answer": "예스러운", "rule": "옛것과 같은 맛이 있는 것은 '예스럽다'입니다.", "tip": "'옛'에 받침을 붙인 '옛스럽다'는 틀린 표기입니다.", "example": "예스러운 한옥"},
+  {"id": "zd14", "point": "daily-words16", "cat": "daily", "tag": "잘못 쓰는 말", "level": 1, "source": "manual", "text": "낡은 옷이 {}가 되었다.", "options": ["누더기", "누데기"], "answer": "누더기", "rule": "해지고 기운 헌 옷은 '누더기'입니다.", "tip": "'누데기'는 틀린 표기입니다.", "example": "누더기를 걸친 사람"},
+  {"id": "zd15", "point": "daily-words16", "cat": "daily", "tag": "잘못 쓰는 말", "level": 2, "source": "manual", "text": "어깨 {}가 뻐근하다.", "options": ["날갯죽지", "날개죽지"], "answer": "날갯죽지", "rule": "어깨뼈가 있는 부분은 '날갯죽지'입니다.", "tip": "'날개'와 '죽지' 사이에 사이시옷을 넣습니다.", "example": "날갯죽지를 주물렀다."},
+  {"id": "zd16", "point": "daily-words16", "cat": "daily", "tag": "잘못 쓰는 말", "level": 2, "source": "manual", "text": "{} 한 줌으로 죽을 쑤었다.", "options": ["좁쌀", "좁살"], "answer": "좁쌀", "rule": "조의 열매를 찧은 쌀은 '좁쌀'입니다.", "tip": "'조'와 '쌀(옛말 ᄡᆞᆯ)'이 합쳐지며 'ㅂ'이 덧나 '좁쌀'이 되었습니다(찹쌀, 햅쌀).", "example": "좁쌀만 한 크기"},
+  {"id": "zd17", "point": "jamgeuda", "cat": "daily", "tag": "잘못 쓰는 말", "level": 2, "source": "manual", "text": "어머니가 김장 김치를 {}.", "options": ["담갔다", "담궜다"], "answer": "담갔다", "rule": "기본형은 '담그다'이고 '담가, 담갔다'로 바뀝니다.", "tip": "'담구다'는 틀린 표기라 '담궜다'도 틀립니다(잠갔다와 같은 원리).", "example": "매실청을 담갔다."},
+
+  /* ───────── 25차 추가: 띄어쓰기·-십시오 ───────── */
+  {"id": "ze01", "point": "deut", "cat": "daily", "tag": "띄어쓰기", "level": 2, "source": "manual", "text": "아이는 잠이 {} 조용했다.", "options": ["든 듯", "든듯"], "answer": "든 듯", "rule": "앞말이 '-ㄴ, -는, -ㄹ'로 끝나 꾸며 주는 '듯'은 의존 명사라 띄어 씁니다.", "tip": "'물 쓰듯'처럼 동사 줄기에 바로 붙는 '-듯'은 어미라 붙여 씁니다.", "example": "꿈을 꾸는 듯 행복했다."},
+  {"id": "ze02", "point": "deut", "cat": "daily", "tag": "띄어쓰기", "level": 3, "source": "manual", "text": "그는 돈을 물 {} 썼다.", "options": ["쓰듯", "쓰 듯"], "answer": "쓰듯", "rule": "동사 줄기에 바로 붙는 '-듯'('-듯이'의 준말)은 어미라 붙여 씁니다.", "tip": "'-ㄴ 듯, -는 듯'처럼 꾸미는 말 뒤의 '듯'은 띄어 씁니다.", "example": "땀이 비 오듯 흘렀다."},
+  {"id": "ze03", "point": "deut", "cat": "daily", "tag": "띄어쓰기", "level": 2, "source": "manual", "text": "비가 {} 하늘이 어두웠다.", "options": ["올 듯", "올듯"], "answer": "올 듯", "rule": "앞말이 '-ㄴ, -는, -ㄹ'로 끝나 꾸며 주는 '듯'은 의존 명사라 띄어 씁니다.", "tip": "'-ㄹ' 뒤의 '듯'도 의존 명사라 띄어 씁니다.", "example": "금방이라도 울 듯 표정이 굳었다."},
+  {"id": "ze04", "point": "surok", "cat": "daily", "tag": "띄어쓰기", "level": 1, "source": "manual", "text": "날이 {} 추워진다.", "options": ["갈수록", "갈 수록"], "answer": "갈수록", "rule": "'-ㄹ수록'은 하나의 어미라 붙여 씁니다.", "tip": "방법을 뜻하는 의존 명사 '수'와 헷갈리지 않도록 합니다(갈 수 있다).", "example": "볼수록 매력 있다."},
+  {"id": "ze05", "point": "surok", "cat": "business", "tag": "띄어쓰기", "level": 1, "source": "manual", "text": "{} 실력이 는다.", "options": ["연습할수록", "연습할 수록"], "answer": "연습할수록", "rule": "'-ㄹ수록'은 하나의 어미라 붙여 씁니다.", "tip": "'-ㄹ수록'은 '정도가 더해 감'을 뜻하는 어미입니다.", "example": "빠를수록 좋다."},
+  {"id": "ze06", "point": "te", "cat": "daily", "tag": "띄어쓰기", "level": 2, "source": "manual", "text": "내가 {} 걱정하지 마.", "options": ["도와줄 테니", "도와줄테니"], "answer": "도와줄 테니", "rule": "'테니, 텐데'는 의존 명사 '터'에 '-이니, -인데'가 붙은 말이라 앞말과 띄어 씁니다.", "tip": "'할 테야, 갈 텐데'도 띄어 씁니다.", "example": "내가 갈 테니 기다려."},
+  {"id": "ze07", "point": "te", "cat": "daily", "tag": "띄어쓰기", "level": 2, "source": "manual", "text": "곧 비가 {} 우산을 챙겨라.", "options": ["올 테니", "올테니"], "answer": "올 테니", "rule": "'테니, 텐데'는 의존 명사 '터'에 '-이니, -인데'가 붙은 말이라 앞말과 띄어 씁니다.", "tip": "'터'는 '예정·추측'을 뜻하는 의존 명사입니다.", "example": "배고플 테니 먼저 먹어."},
+  {"id": "ze08", "point": "te", "cat": "business", "tag": "띄어쓰기", "level": 2, "source": "manual", "text": "시간이 {} 서두르자.", "options": ["없을 텐데", "없을텐데"], "answer": "없을 텐데", "rule": "'테니, 텐데'는 의존 명사 '터'에 '-이니, -인데'가 붙은 말이라 앞말과 띄어 씁니다.", "tip": "'텐데'는 '터인데'의 준말입니다.", "example": "바쁠 텐데 와 줘서 고마워."},
+  {"id": "ze09", "point": "jalmot", "cat": "business", "tag": "띄어쓰기", "level": 2, "source": "manual", "text": "제가 {} 정말 죄송합니다.", "options": ["잘못해서", "잘 못해서"], "answer": "잘못해서", "rule": "'틀리거나 그릇되게 하다'라는 뜻의 '잘못하다'는 한 단어라 붙여 씁니다.", "tip": "'능숙하지 못하다'는 뜻이면 '잘 못하다'로 띄어 씁니다(노래를 잘 못한다).", "example": "계산을 잘못했다."},
+  {"id": "ze10", "point": "jalmot", "cat": "daily", "tag": "띄어쓰기", "level": 2, "source": "manual", "text": "나는 아직 수영을 {}.", "options": ["잘 못한다", "잘못한다"], "answer": "잘 못한다", "rule": "'잘하지 못한다'는 뜻이면 부사 '잘'과 '못하다'를 띄어 씁니다.", "tip": "실수나 그릇된 일을 뜻하면 '잘못하다'로 붙입니다.", "example": "운전을 잘 못해서 걱정이다."},
+  {"id": "ze11", "point": "geoya", "cat": "daily", "tag": "띄어쓰기", "level": 1, "source": "manual", "text": "내일은 꼭 {}.", "options": ["갈 거야", "갈거야"], "answer": "갈 거야", "rule": "'거'는 '것'의 준말로 의존 명사라 앞말과 띄어 씁니다.", "tip": "'할 거예요, 먹을 거야'처럼 씁니다.", "example": "곧 도착할 거야."},
+  {"id": "ze12", "point": "geoya", "cat": "business", "tag": "띄어쓰기", "level": 1, "source": "manual", "text": "주문하신 음식은 곧 {}.", "options": ["나올 거예요", "나올거예요"], "answer": "나올 거예요", "rule": "'거'는 '것'의 준말로 의존 명사라 앞말과 띄어 씁니다.", "tip": "'거예요'는 '것이에요'가 줄어든 말입니다.", "example": "내일은 맑을 거예요."},
+  {"id": "ze13", "point": "sipsio", "cat": "business", "tag": "잘못 쓰는 말", "level": 2, "source": "manual", "text": "(안내 방송) 손님 여러분, 이쪽으로 {}.", "options": ["오십시오", "오십시요"], "answer": "오십시오", "rule": "명령·권유로 문장을 끝낼 때는 '-오'를 써서 '-십시오'로 적습니다.", "tip": "소리가 [요]에 가까워도 '-십시요'는 틀린 표기입니다.", "example": "안녕히 가십시오."},
+  {"id": "ze14", "point": "sipsio", "cat": "business", "tag": "잘못 쓰는 말", "level": 2, "source": "manual", "text": "자세한 내용은 첨부 파일을 {}.", "options": ["참고하십시오", "참고하십시요"], "answer": "참고하십시오", "rule": "명령·권유로 문장을 끝낼 때는 '-오'를 써서 '-십시오'로 적습니다.", "tip": "문장을 끝내는 말은 '-오', 이어 주는 말은 '-요'입니다.", "example": "많은 참여 바랍니다."},
+  {"id": "ze15", "point": "sipsio", "cat": "daily", "tag": "잘못 쓰는 말", "level": 3, "source": "manual", "text": "이것은 {}, 저것은 연필이다.", "options": ["책이요", "책이오"], "answer": "책이요", "rule": "여러 가지를 늘어놓으며 이어 줄 때는 '-이요'입니다.", "tip": "문장을 끝낼 때는 '-오'(하십시오), 이어 줄 때는 '-요'입니다.", "example": "그는 시인이요, 화가였다."},
+
+  /* ───────── 26차 추가: 헷갈리는 말·자주 틀리는 표기 ───────── */
+  {"id": "zf01", "point": "geureomeuro", "cat": "daily", "tag": "헷갈리는 말", "level": 3, "source": "manual", "text": "매일 꾸준히 걷는다. {} 건강을 지킨다.", "options": ["그럼으로써", "그러므로"], "answer": "그럼으로써", "rule": "'그렇게 함으로써'라는 수단·방법을 나타낼 때는 '그럼으로써'입니다.", "tip": "'그러니까, 그러한 이유로'의 뜻이면 '그러므로'입니다.", "example": "책을 많이 읽었다. 그럼으로써 생각이 넓어졌다."},
+  {"id": "zf02", "point": "geureomeuro", "cat": "business", "tag": "헷갈리는 말", "level": 3, "source": "manual", "text": "그는 약속을 반드시 지킨다. {} 모두가 그를 믿는다.", "options": ["그러므로", "그럼으로써"], "answer": "그러므로", "rule": "앞 내용이 뒤 내용의 이유·근거가 될 때는 '그러므로'입니다.", "tip": "'그렇게 함으로써'로 바꿔 말이 되면 '그럼으로써'입니다.", "example": "비가 왔다. 그러므로 행사는 미뤄졌다."},
+  {"id": "zf03", "point": "su", "cat": "daily", "tag": "잘못 쓰는 말", "level": 2, "source": "manual", "text": "우리 집 {}는 낮잠을 즐긴다.", "options": ["수고양이", "숫고양이"], "answer": "수고양이", "rule": "수컷을 뜻하는 말은 '수-'로 적습니다(표준어 규정 제7항).", "tip": "'숫-'은 숫양·숫염소·숫쥐에만 붙습니다.", "example": "수고양이 한 마리를 입양했다."},
+  {"id": "zf04", "point": "su", "cat": "daily", "tag": "잘못 쓰는 말", "level": 2, "source": "manual", "text": "이 강아지는 {}이다.", "options": ["수놈", "숫놈"], "answer": "수놈", "rule": "수컷을 뜻하는 말은 '수-'로 적습니다(표준어 규정 제7항).", "tip": "'수컷'도 '수-'로 적습니다(숫컷 ✗).", "example": "수놈 두 마리"},
+  {"id": "zf05", "point": "daily-words17", "cat": "daily", "tag": "잘못 쓰는 말", "level": 2, "source": "manual", "text": "그는 상을 받고 {}.", "options": ["으스댔다", "으시댔다"], "answer": "으스댔다", "rule": "어울리지 않게 우쭐거리며 뽐내는 것은 '으스대다'입니다.", "tip": "'으시대다'는 틀린 표기입니다.", "example": "잘난 척 으스대지 마라."},
+  {"id": "zf06", "point": "daily-words17", "cat": "daily", "tag": "잘못 쓰는 말", "level": 2, "source": "manual", "text": "고향 생각이 뼈에 {}.", "options": ["사무쳤다", "사뭇쳤다"], "answer": "사무쳤다", "rule": "깊이 스며들어 마음에 맺히는 것은 '사무치다'입니다.", "tip": "'사뭇(아주)'과는 다른 말이라 '사무치다'로 적습니다.", "example": "그리움이 사무쳤다."},
+  {"id": "zf07", "point": "daily-words17", "cat": "daily", "tag": "잘못 쓰는 말", "level": 3, "source": "manual", "text": "좁은 틈에 끼어 {}도 할 수 없었다.", "options": ["옴짝달싹", "옴싹달싹"], "answer": "옴짝달싹", "rule": "몸을 아주 조금 움직이는 모양은 '옴짝달싹'입니다.", "tip": "주로 '못 하다, 않다'와 함께 씁니다.", "example": "옴짝달싹 못 하고 갇혔다."},
+  {"id": "zf08", "point": "daily-words17", "cat": "daily", "tag": "잘못 쓰는 말", "level": 2, "source": "manual", "text": "우리 군은 적군을 {}.", "options": ["쳐부쉈다", "처부쉈다"], "answer": "쳐부쉈다", "rule": "'치다'와 '부수다'가 합쳐진 말이라 '쳐부수다'입니다.", "tip": "'치어'가 줄어 '쳐'가 된 것이라 '처'가 아닙니다.", "example": "적을 쳐부수자."},
+  {"id": "zf09", "point": "daily-words18", "cat": "daily", "tag": "잘못 쓰는 말", "level": 2, "source": "manual", "text": "그는 그날만 {}.", "options": ["별렀다", "벼뤘다"], "answer": "별렀다", "rule": "마음먹고 기회를 엿보는 것은 '벼르다'이고 '별러, 별렀다'로 바뀝니다.", "tip": "'벼루다'는 틀린 표기라 '벼뤘다'도 틀립니다.", "example": "단단히 별러 온 일"},
+  {"id": "zf10", "point": "daily-words18", "cat": "daily", "tag": "잘못 쓰는 말", "level": 1, "source": "manual", "text": "오랜 {}으로 논바닥이 갈라졌다.", "options": ["가뭄", "가믐"], "answer": "가뭄", "rule": "오랫동안 비가 오지 않아 메마른 날씨는 '가뭄'입니다.", "tip": "'가물다'에서 온 말이라 '가뭄'입니다.", "example": "가뭄 끝에 단비가 내렸다."},
+  {"id": "zf11", "point": "daily-words18", "cat": "daily", "tag": "잘못 쓰는 말", "level": 3, "source": "manual", "text": "들에서 음식을 먹기 전에 {}를 외쳤다.", "options": ["고수레", "고시레"], "answer": "고수레", "rule": "들에서 음식을 먹을 때 조금 떼어 던지며 외치는 소리는 '고수레'입니다.", "tip": "'고시레'는 틀린 표기입니다.", "example": "할머니는 고수레부터 하셨다."},
+  {"id": "zf12", "point": "daily-words18", "cat": "daily", "tag": "잘못 쓰는 말", "level": 1, "source": "manual", "text": "{}만 자리를 비우겠습니다.", "options": ["잠깐", "잠간"], "answer": "잠깐", "rule": "얼마 되지 않는 짧은 동안은 '잠깐'입니다.", "tip": "한자 '잠간(暫間)'에서 왔지만 '잠깐'을 표준어로 삼습니다.", "example": "잠깐 쉬었다 하자."},
+  {"id": "zf13", "point": "daily-words19", "cat": "daily", "tag": "잘못 쓰는 말", "level": 2, "source": "manual", "text": "벽을 타고 {}이 무성하게 자랐다.", "options": ["담쟁이덩굴", "담장이덩굴"], "answer": "담쟁이덩굴", "rule": "담에 붙어 자라는 덩굴 식물은 '담쟁이덩굴'입니다.", "tip": "'담장이'는 틀린 표기입니다.", "example": "담쟁이덩굴이 붉게 물들었다."},
+  {"id": "zf14", "point": "daily-words19", "cat": "business", "tag": "잘못 쓰는 말", "level": 3, "source": "manual", "text": "그 공모전은 신인 작가의 {}으로 불린다.", "options": ["등용문", "등룡문"], "answer": "등용문", "rule": "출세의 관문을 뜻하는 말은 '등용문(登龍門)'입니다.", "tip": "'등용문'으로 굳어진 말을 표준어로 삼아 '등룡문'으로 쓰지 않습니다.", "example": "국가대표로 가는 등용문"},
+  {"id": "zf15", "point": "daily-words19", "cat": "daily", "tag": "잘못 쓰는 말", "level": 2, "source": "manual", "text": "그는 질문에 {} 대답했다.", "options": ["시원스레", "시원스래"], "answer": "시원스레", "rule": "보기에 시원한 데가 있게를 뜻하는 말은 '시원스레'입니다.", "tip": "'-스럽다'에서 온 부사는 '-스레'로 적습니다(자연스레, 걱정스레).", "example": "자연스레 웃음이 났다."},
+
+  /* ───────── 27차 추가: 헷갈리는 말 3 ───────── */
+  {"id": "zg01", "point": "jojong", "cat": "daily", "tag": "헷갈리는 말", "level": 1, "source": "manual", "text": "비행기를 {}하는 사람은 기장이다.", "options": ["조종", "조정"], "answer": "조종", "rule": "기계나 비행기를 다루어 움직이는 것은 '조종(操縱)'입니다.", "tip": "알맞게 맞추어 바로잡는 것은 '조정(調整)'입니다(일정 조정).", "example": "드론을 조종했다."},
+  {"id": "zg02", "point": "jojong", "cat": "business", "tag": "헷갈리는 말", "level": 1, "source": "manual", "text": "회의 일정을 다음 주로 {}했다.", "options": ["조정", "조종"], "answer": "조정", "rule": "어떤 기준에 맞게 고쳐 바로잡는 것은 '조정(調整)'입니다.", "tip": "사람이나 기계를 마음대로 다루는 것은 '조종'입니다(뒤에서 조종하다).", "example": "가격을 조정했다."},
+  {"id": "zg03", "point": "georeum", "cat": "daily", "tag": "헷갈리는 말", "level": 1, "source": "manual", "text": "밭에 {}을 주었다.", "options": ["거름", "걸음"], "answer": "거름", "rule": "식물이 잘 자라도록 흙에 주는 영양 물질은 '거름'입니다.", "tip": "발을 옮겨 걷는 동작은 '걸음'입니다('걷다'+'-음').", "example": "퇴비로 거름을 만들었다."},
+  {"id": "zg04", "point": "georeum", "cat": "daily", "tag": "헷갈리는 말", "level": 1, "source": "manual", "text": "그는 {}이 빨라 금방 앞서 나갔다.", "options": ["걸음", "거름"], "answer": "걸음", "rule": "발을 옮겨 걷는 동작은 '걷다'에서 온 '걸음'입니다.", "tip": "밭에 주는 영양 물질은 '거름'입니다.", "example": "한 걸음씩 나아갔다."},
+  {"id": "zg05", "point": "gareuda", "cat": "daily", "tag": "헷갈리는 말", "level": 2, "source": "manual", "text": "두 편으로 {} 줄다리기를 했다.", "options": ["갈라", "가려"], "answer": "갈라", "rule": "하나를 둘 이상으로 나누는 것은 '가르다'입니다(편을 가르다).", "tip": "여럿 가운데서 골라내거나 분간하는 것은 '가리다'입니다(옳고 그름을 가리다).", "example": "수박을 반으로 갈랐다."},
+  {"id": "zg06", "point": "gareuda", "cat": "daily", "tag": "헷갈리는 말", "level": 2, "source": "manual", "text": "아기가 요즘 낯을 {}.", "options": ["가린다", "가른다"], "answer": "가린다", "rule": "낯선 사람을 꺼리는 것은 '낯을 가리다'입니다.", "tip": "나누는 것은 '가르다'입니다(편을 가르다).", "example": "음식을 가리지 않고 먹는다."},
+  {"id": "zg07", "point": "mokgeori", "cat": "daily", "tag": "헷갈리는 말", "level": 2, "source": "manual", "text": "감기로 {}가 나서 침을 삼키기 힘들다.", "options": ["목거리", "목걸이"], "answer": "목거리", "rule": "목이 붓고 아픈 병은 '목거리'입니다.", "tip": "목에 거는 장신구는 '목걸이'입니다.", "example": "목거리로 목이 부었다."},
+  {"id": "zg08", "point": "mokgeori", "cat": "daily", "tag": "헷갈리는 말", "level": 1, "source": "manual", "text": "생일 선물로 진주 {}를 받았다.", "options": ["목걸이", "목거리"], "answer": "목걸이", "rule": "목에 거는 장신구는 '목걸이'입니다('걸다'+'-이').", "tip": "'목거리'는 목이 붓고 아픈 병을 뜻하는 다른 말입니다.", "example": "금목걸이를 샀다."},
+  {"id": "zg09", "point": "jaewon", "cat": "business", "tag": "헷갈리는 말", "level": 2, "source": "manual", "text": "사업 {} 마련을 위해 투자자를 모았다.", "options": ["재원", "제원"], "answer": "재원", "rule": "어떤 일에 드는 돈의 출처는 '재원(財源)'입니다.", "tip": "기계의 크기·무게·성능을 나타낸 수치는 '제원(諸元)'입니다(차량 제원표).", "example": "복지 재원을 확보했다."},
+  {"id": "zg10", "point": "jaewon", "cat": "daily", "tag": "헷갈리는 말", "level": 2, "source": "manual", "text": "새 차의 {}표를 꼼꼼히 비교했다.", "options": ["제원", "재원"], "answer": "제원", "rule": "기계의 크기·무게·성능 같은 수치는 '제원(諸元)'입니다.", "tip": "돈의 출처는 '재원(財源)'입니다.", "example": "노트북 제원을 확인했다."},
+  {"id": "zg11", "point": "yeogim", "cat": "business", "tag": "헷갈리는 말", "level": 2, "source": "manual", "text": "그는 장관과 대사 등 여러 요직을 {}했다.", "options": ["역임", "연임"], "answer": "역임", "rule": "여러 직위를 두루 거쳐 지내는 것은 '역임(歷任)'입니다.", "tip": "같은 자리를 이어서 다시 맡는 것은 '연임(連任)'입니다.", "example": "여러 기관장을 역임했다."},
+  {"id": "zg12", "point": "yeogim", "cat": "business", "tag": "헷갈리는 말", "level": 2, "source": "manual", "text": "회장은 임기를 마치고 한 번 더 {}되었다.", "options": ["연임", "역임"], "answer": "연임", "rule": "같은 자리를 잇따라 다시 맡는 것은 '연임(連任)'입니다.", "tip": "여러 자리를 두루 거치는 것은 '역임'입니다.", "example": "대표가 연임에 성공했다."},
+  {"id": "zg13", "point": "baesang", "cat": "business", "tag": "헷갈리는 말", "level": 3, "source": "manual", "text": "회사의 잘못으로 입은 손해를 {}받았다.", "options": ["배상", "보상"], "answer": "배상", "rule": "남의 잘못으로 입은 손해를 물어 주는 것은 '배상(賠償)'입니다(손해 배상).", "tip": "적법한 행위로 생긴 손실을 갚아 주는 것은 '보상(補償)'입니다(토지 보상).", "example": "피해를 배상했다."},
+  {"id": "zg14", "point": "baesang", "cat": "business", "tag": "헷갈리는 말", "level": 3, "source": "manual", "text": "도로 공사로 땅을 내준 주민들이 {}을 받았다.", "options": ["보상금", "배상금"], "answer": "보상금", "rule": "적법한 공사로 생긴 손실을 채워 주는 것은 '보상(補償)'입니다.", "tip": "불법 행위로 입힌 손해를 물어 주는 것은 '배상'입니다.", "example": "토지 보상금을 받았다."},
+  {"id": "zg15", "point": "idiom12", "cat": "business", "tag": "사자성어", "level": 2, "source": "manual", "text": "보고서마다 {}적인 내용이라 지루했다.", "options": ["천편일률", "천편일율"], "answer": "천편일률", "rule": "여럿이 개성 없이 모두 비슷한 것은 '천편일률(千篇一律)'입니다.", "tip": "'률'은 모음이나 'ㄴ' 받침 뒤에서만 '율'로 적는데, '일' 뒤라 '률'입니다(합격률).", "example": "천편일률적인 답변"},
+  {"id": "zg16", "point": "idiom12", "cat": "daily", "tag": "사자성어", "level": 2, "source": "manual", "text": "{}적인 광고에 사람들이 질렸다.", "options": ["천편일률", "천편일율"], "answer": "천편일률", "rule": "여럿이 개성 없이 모두 비슷한 것은 '천편일률(千篇一律)'입니다.", "tip": "'천 편이 하나의 가락'이라는 뜻입니다.", "example": "디자인이 천편일률적이다."},
+
+  /* ───────── 28차 추가: 말하기 예절·띄어쓰기·외래어 ───────── */
+  {"id": "zh01", "point": "gyeomson", "cat": "business", "tag": "높임말", "level": 1, "source": "manual", "text": "(부장님께) 이 일은 {}가 맡겠습니다.", "options": ["제", "내"], "answer": "제", "rule": "웃어른 앞에서는 자기를 낮추어 '저, 제'라고 하고, 웃어른께 말할 때는 '말씀드리다'를 씁니다.", "tip": "'나'를 낮춘 말은 '저'이고, '가' 앞에서는 '제'가 됩니다.", "example": "제가 안내해 드리겠습니다."},
+  {"id": "zh02", "point": "gyeomson", "cat": "daily", "tag": "높임말", "level": 1, "source": "manual", "text": "(할아버지께) {}도 같이 갈게요.", "options": ["저", "나"], "answer": "저", "rule": "웃어른 앞에서는 자기를 낮추어 '저, 제'라고 하고, 웃어른께 말할 때는 '말씀드리다'를 씁니다.", "tip": "웃어른께는 '나' 대신 '저'라고 합니다.", "example": "저도 그렇게 생각합니다."},
+  {"id": "zh03", "point": "gyeomson", "cat": "daily", "tag": "높임말", "level": 2, "source": "manual", "text": "부모님께 사실대로 {}.", "options": ["말씀드렸다", "말했다"], "answer": "말씀드렸다", "rule": "웃어른 앞에서는 자기를 낮추어 '저, 제'라고 하고, 웃어른께 말할 때는 '말씀드리다'를 씁니다.", "tip": "'께'와 함께 쓸 때는 '말하다'보다 '말씀드리다'가 어울립니다.", "example": "선생님께 말씀드렸다."},
+  {"id": "zh04", "point": "mot", "cat": "daily", "tag": "띄어쓰기", "level": 1, "source": "manual", "text": "오늘은 바빠서 {}.", "options": ["못 간다", "못간다"], "answer": "못 간다", "rule": "부정을 뜻하는 부사 '못'은 뒷말과 띄어 씁니다.", "tip": "'못하다'(잘하지 못하다)처럼 한 단어로 굳은 말만 붙입니다.", "example": "아파서 밥을 못 먹었다."},
+  {"id": "zh05", "point": "mot", "cat": "daily", "tag": "띄어쓰기", "level": 1, "source": "manual", "text": "시간이 없어서 아침을 {}.", "options": ["못 먹었다", "못먹었다"], "answer": "못 먹었다", "rule": "부정을 뜻하는 부사 '못'은 뒷말과 띄어 씁니다.", "tip": "'안 먹었다'의 '안'도 띄어 씁니다.", "example": "잠을 못 잤다."},
+  {"id": "zh06", "point": "ttaemun", "cat": "daily", "tag": "띄어쓰기", "level": 1, "source": "manual", "text": "{} 소풍이 취소되었다.", "options": ["비 때문에", "비때문에"], "answer": "비 때문에", "rule": "'때문'은 의존 명사라 앞말과 띄어 씁니다.", "tip": "'너 때문에, 일 때문에'처럼 씁니다.", "example": "감기 때문에 결석했다."},
+  {"id": "zh07", "point": "ttaemun", "cat": "business", "tag": "띄어쓰기", "level": 1, "source": "manual", "text": "{} 일정이 미뤄졌습니다.", "options": ["교통 체증 때문에", "교통 체증때문에"], "answer": "교통 체증 때문에", "rule": "'때문'은 의존 명사라 앞말과 띄어 씁니다.", "tip": "'때문'은 혼자 쓰이지 못하는 의존 명사입니다.", "example": "그것 때문에 늦었다."},
+  {"id": "zh08", "point": "loan-work5", "cat": "business", "tag": "외래어", "level": 2, "source": "manual", "text": "새 온라인 {}을 열었다.", "options": ["플랫폼", "플랫홈"], "answer": "플랫폼", "rule": "영어 platform은 '플랫폼'으로 적습니다.", "tip": "f는 'ㅍ'이라 '플랫홈'은 틀린 표기입니다.", "example": "기차역 플랫폼"},
+  {"id": "zh09", "point": "loan-work5", "cat": "business", "tag": "외래어", "level": 2, "source": "manual", "text": "비용을 철저히 {}했다.", "options": ["컨트롤", "콘트롤"], "answer": "컨트롤", "rule": "영어 control은 '컨트롤'로 적습니다.", "tip": "'콘트롤'은 틀린 표기입니다.", "example": "컨트롤 타워"},
+  {"id": "zh10", "point": "loan-work5", "cat": "business", "tag": "외래어", "level": 1, "source": "manual", "text": "자료를 {}로 정리해 보냈다.", "options": ["파일", "화일"], "answer": "파일", "rule": "영어 file은 '파일'로 적습니다.", "tip": "f는 'ㅍ'이라 '화일'은 틀린 표기입니다.", "example": "파일을 내려받았다."},
+  {"id": "zh11", "point": "loan-work5", "cat": "business", "tag": "외래어", "level": 2, "source": "manual", "text": "항구에 {}가 가득 쌓여 있다.", "options": ["컨테이너", "콘테이너"], "answer": "컨테이너", "rule": "영어 container는 '컨테이너'로 적습니다.", "tip": "'콘테이너'는 틀린 표기입니다.", "example": "컨테이너선"},
+  {"id": "zh12", "point": "loan-life4", "cat": "daily", "tag": "외래어", "level": 2, "source": "manual", "text": "교외의 {} 매장에서 옷을 샀다.", "options": ["아웃렛", "아울렛"], "answer": "아웃렛", "rule": "영어 outlet은 '아웃렛'으로 적습니다.", "tip": "'아울렛'은 틀린 표기입니다.", "example": "아웃렛 할인 행사"},
+  {"id": "zh13", "point": "loan-life4", "cat": "daily", "tag": "외래어", "level": 1, "source": "manual", "text": "아이가 {}을 쌓아 성을 만들었다.", "options": ["블록", "블럭"], "answer": "블록", "rule": "영어 block은 '블록'으로 적습니다.", "tip": "'블럭'은 틀린 표기입니다.", "example": "보도블록"},
+  {"id": "zh14", "point": "loan-life4", "cat": "daily", "tag": "외래어", "level": 2, "source": "manual", "text": "가게 {}를 내리고 퇴근했다.", "options": ["셔터", "샷다"], "answer": "셔터", "rule": "영어 shutter는 '셔터'로 적습니다.", "tip": "일본식 발음을 따른 '샷다'는 틀린 표기입니다.", "example": "카메라 셔터를 눌렀다."},
+  {"id": "zh15", "point": "loan-life4", "cat": "daily", "tag": "외래어", "level": 1, "source": "manual", "text": "친구와 {}에서 만났다.", "options": ["카페", "까페"], "answer": "카페", "rule": "프랑스어 café는 '카페'로 적습니다.", "tip": "외래어는 된소리로 적지 않는 것이 원칙이라 '까페'는 틀린 표기입니다.", "example": "동네 카페"}
 ];
 
 /** 학습 포인트 이름 (같은 규칙의 문제들은 같은 point로 묶음) */
@@ -1235,7 +1341,7 @@ window.POINT_NAMES = {
   "myeochil": "며칠",
   "geumse": "금세",
   "eotteokhae": "어떻게 / 어떡해",
-  "jamgeuda": "잠그다 (잠가, 잠갔다)",
+  "jamgeuda": "잠그다·담그다 (잠갔다, 담갔다)",
   "deulreuda": "들르다 (들러, 들렀다)",
   "chireuda": "치르다 (치러, 치렀다)",
   "natda": "낫다 / 낳다",
@@ -1443,7 +1549,38 @@ window.POINT_NAMES = {
   "daily-words13": "생활 단어 13 (재떨이, 허드레, 사뭇, 한갓)",
   "daily-words14": "생활 단어 14 (뾰루지, 깍쟁이, 곱슬머리, 딱따구리)",
   "hae": "'햇-' / '해-' (햇감자 / 해쑥)",
-  "munhae": "문해력 낱말 (금일·명일, 사흘·나흘)"
+  "munhae": "문해력 낱말 (금일·명일, 사흘·나흘)",
+  "loan-work4": "외래어 업무 4 (타깃, 앙케트, 레퍼토리, 카운슬러)",
+  "loan-life3": "외래어 생활 3 (플래시, 슈퍼마켓, 캐럴, 카디건)",
+  "loan-food4": "외래어 음식 4 (에스프레소, 카페라테, 셰이크, 샐러드)",
+  "loan-etc4": "외래어 기타 4 (배지, 심벌, 난센스, 마사지)",
+  "idiom11": "사자성어 11 (이역만리, 양수겸장, 십년감수)",
+  "nopim-dongsa2": "높임 동사 2 (주무시다, 돌아가시다, 말씀, 드시다)",
+  "daily-words15": "생활 단어 15 (주워듣다, 벚나무, 딸내미, 꼬챙이)",
+  "daily-words16": "생활 단어 16 (예스럽다, 누더기, 날갯죽지, 좁쌀)",
+  "deut": "'듯' 띄어쓰기 (잠이 든 듯 / 물 쓰듯)",
+  "surok": "'-ㄹ수록' 붙여쓰기",
+  "te": "'테니'·'텐데' 띄어쓰기",
+  "jalmot": "잘못하다 / 잘 못하다",
+  "geoya": "'거야'·'거예요' 띄어쓰기",
+  "sipsio": "'-십시오'와 '-이요'",
+  "geureomeuro": "그러므로 / 그럼으로써",
+  "daily-words17": "생활 단어 17 (으스대다, 사무치다, 옴짝달싹, 쳐부수다)",
+  "daily-words18": "생활 단어 18 (벼르다, 가뭄, 고수레, 잠깐)",
+  "daily-words19": "생활 단어 19 (담쟁이덩굴, 등용문, 시원스레)",
+  "jojong": "조종 / 조정",
+  "georeum": "거름 / 걸음",
+  "gareuda": "가르다 / 가리다",
+  "mokgeori": "목거리 / 목걸이",
+  "jaewon": "재원 / 제원",
+  "yeogim": "역임 / 연임",
+  "baesang": "배상 / 보상",
+  "idiom12": "사자성어 12 (천편일률)",
+  "gyeomson": "낮춤말 (저·제, 말씀드리다)",
+  "mot": "'못' 띄어쓰기 (못 간다)",
+  "ttaemun": "'때문' 띄어쓰기",
+  "loan-work5": "외래어 업무 5 (플랫폼, 컨트롤, 파일, 컨테이너)",
+  "loan-life4": "외래어 생활 4 (아웃렛, 블록, 셔터, 카페)"
 };
 
 /** 오늘의 1분 상식 카드 */
@@ -1572,5 +1709,35 @@ window.DAILY_TIPS = [
     title: "사흘은 3일, 나흘은 4일",
     body: "날수를 세는 우리말은 <strong>하루, 이틀, 사흘, 나흘, 닷새</strong>입니다. '사흘'의 '사'는 숫자 4가 아닙니다. 공문의 <strong>금일</strong>은 오늘, <strong>명일</strong>은 내일입니다.",
     ex: ['연휴는 사흘(3일)이다.', '금일 마감 = 오늘 마감']
+  },
+  {
+    title: "쉐이크? 셰이크!",
+    body: "영어 'sh' 소리 뒤에 모음이 오면 <strong>샤·셰·쇼·슈</strong>로 적습니다. 그래서 <strong>셰이크, 셰프, 샴푸, 쇼핑</strong>이 맞고 '쉐이크, 쉐프'는 틀립니다.",
+    ex: ['딸기 셰이크', '유명 셰프의 요리']
+  },
+  {
+    title: "잠궜다? 잠갔다!",
+    body: "기본형이 <strong>잠그다, 담그다</strong>라서 '잠가, 잠갔다', '담가, 담갔다'로 바뀝니다. '잠구다, 담구다'는 없는 말이라 '잠궜다, 담궜다'도 틀립니다.",
+    ex: ['문을 꼭 잠갔다.', '김치를 담갔다.']
+  },
+  {
+    title: "가십시요? 가십시오!",
+    body: "문장을 끝낼 때는 <strong>-오</strong>(안녕히 가십시오, 참고하십시오), 여러 가지를 이어 줄 때는 <strong>-요</strong>(이것은 책이요, 저것은 연필이다)입니다.",
+    ex: ['이쪽으로 오십시오.', '그는 시인이요, 화가였다.']
+  },
+  {
+    title: "그러므로? 그럼으로써?",
+    body: "이유를 말하면 <strong>그러므로</strong>(그러니까), 방법·수단을 말하면 <strong>그럼으로써</strong>(그렇게 함으로써)입니다.",
+    ex: ['비가 왔다. 그러므로 행사가 미뤄졌다.', '매일 걷는다. 그럼으로써 건강을 지킨다.']
+  },
+  {
+    title: "배상과 보상, 잘못이 있느냐 없느냐",
+    body: "잘못(불법)으로 입힌 손해를 물어 주면 <strong>배상</strong>, 잘못 없이(적법하게) 생긴 손실을 채워 주면 <strong>보상</strong>입니다.",
+    ex: ['교통사고 손해 배상', '토지 수용 보상금']
+  },
+  {
+    title: "화일? 파일!",
+    body: "영어 f 소리는 <strong>ㅍ</strong>으로 적습니다. 그래서 <strong>파일, 플랫폼, 파이팅, 프라이팬</strong>이 맞고 '화일, 플랫홈, 화이팅, 후라이팬'은 틀립니다.",
+    ex: ['파일을 첨부했다.', '온라인 플랫폼']
   }
 ];
