@@ -17,3 +17,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# 정답 검사 캐시·보고서
+stdict_cache.json
+verify_report.txt
