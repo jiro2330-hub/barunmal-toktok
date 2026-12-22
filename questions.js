@@ -1777,7 +1777,63 @@ window.QUESTIONS = [
   {"id": "zzh73", "point": "loan-etc8", "cat": "daily", "tag": "외래어", "level": 2, "source": "manual", "text": "그는 {} 영화를 보며 배우의 꿈을 키웠다.", "options": ["할리우드", "헐리우드"], "answer": "할리우드", "rule": "표준 표기는 '할리우드(Hollywood)'입니다.", "tip": "'헐리우드'는 틀린 표기입니다.", "example": "할리우드 스타"},
   {"id": "zzh74", "point": "extra-l", "cat": "daily", "tag": "잘못 쓰는 말", "level": 2, "source": "manual", "text": "아이가 장난감을 사 달라고 {}.", "options": ["조른다", "졸른다"], "answer": "조른다", "rule": "기본형이 '조르다'라 '조른다', '졸라'로 씁니다.", "tip": "'졸르다'는 틀린 표기입니다.", "example": "용돈을 졸랐다."},
   {"id": "zzh75", "point": "i-hi", "cat": "daily", "tag": "-이/-히", "level": 2, "source": "manual", "text": "그는 정장을 {} 차려입고 나타났다.", "options": ["말쑥이", "말쑥히"], "answer": "말쑥이", "rule": "'-하다'가 붙는 말의 끝 받침이 'ㄱ'이면 대개 '-이'로 적습니다(한글 맞춤법 제51항).", "tip": "'깊숙이', '끔찍이', '말쑥이'처럼 씁니다. '말쑥히'는 틀린 표기입니다.", "example": "말쑥이 차려입었다."},
-  {"id": "zzh76", "point": "yul-ryul", "cat": "business", "tag": "잘못 쓰는 말", "level": 1, "source": "manual", "text": "이번 행사는 {}이 30%나 됩니다.", "options": ["할인율", "할인률"], "answer": "할인율", "rule": "'ㄴ' 받침 뒤에서는 '율'로 적습니다(한글 맞춤법 제11항).", "tip": "'비율', '할인율'처럼 모음이나 'ㄴ' 뒤는 '율'입니다.", "example": "할인율 계산"}
+  {"id": "zzh76", "point": "yul-ryul", "cat": "business", "tag": "잘못 쓰는 말", "level": 1, "source": "manual", "text": "이번 행사는 {}이 30%나 됩니다.", "options": ["할인율", "할인률"], "answer": "할인율", "rule": "'ㄴ' 받침 뒤에서는 '율'로 적습니다(한글 맞춤법 제11항).", "tip": "'비율', '할인율'처럼 모음이나 'ㄴ' 뒤는 '율'입니다.", "example": "할인율 계산"},
+
+  /* ───────── 55차 추가: 말뿌리 confuse.js·톡톡 후보 반영, 새 포인트 14개 + 기존 포인트 보강 2개 ───────── */
+  {"id": "zzi01", "point": "loan-food7", "cat": "daily", "tag": "외래어", "level": 1, "source": "manual", "text": "생일 파티에 {} 열 개를 준비했다.", "options": ["컵케이크", "컵케익"], "answer": "컵케이크", "rule": "표준 표기는 '컵케이크(cupcake)'입니다.", "tip": "'cake'는 '케이크'로 적습니다. '컵케익'은 틀린 표기입니다.", "example": "초코 컵케이크"},
+  {"id": "zzi02", "point": "loan-food7", "cat": "daily", "tag": "외래어", "level": 1, "source": "manual", "text": "캠프파이어에 {}를 구워 먹었다.", "options": ["마시멜로", "마시맬로"], "answer": "마시멜로", "rule": "표준 표기는 '마시멜로(marshmallow)'입니다.", "tip": "'마시맬로'는 틀린 표기입니다.", "example": "마시멜로 한 봉지"},
+  {"id": "zzi03", "point": "loan-food7", "cat": "daily", "tag": "외래어", "level": 1, "source": "manual", "text": "점심으로 달걀을 듬뿍 올린 {}를 먹었다.", "options": ["오므라이스", "오무라이스"], "answer": "오므라이스", "rule": "표준 표기는 '오므라이스'입니다.", "tip": "'오무라이스'는 틀린 표기입니다.", "example": "케첩 뿌린 오므라이스"},
+  {"id": "zzi04", "point": "loan-food7", "cat": "daily", "tag": "외래어", "level": 1, "source": "manual", "text": "주말에 마당에서 {} 파티를 열었다.", "options": ["바비큐", "바베큐"], "answer": "바비큐", "rule": "표준 표기는 '바비큐(barbecue)'입니다.", "tip": "'바베큐'는 틀린 표기입니다.", "example": "바비큐 소스"},
+  {"id": "zzi05", "point": "loan-food8", "cat": "daily", "tag": "외래어", "level": 2, "source": "manual", "text": "경양식집에서 {}를 주문했다.", "options": ["햄버그스테이크", "함박스테이크"], "answer": "햄버그스테이크", "rule": "표준 표기는 '햄버그스테이크(hamburg steak)'입니다.", "tip": "'함박스테이크'는 틀린 표기입니다.", "example": "햄버그스테이크 정식"},
+  {"id": "zzi06", "point": "loan-food8", "cat": "daily", "tag": "외래어", "level": 2, "source": "manual", "text": "오븐에 치즈를 듬뿍 올린 {}을 구웠다.", "options": ["치즈그라탱", "치즈그라탕"], "answer": "치즈그라탱", "rule": "표준 표기는 '그라탱(gratin)'입니다.", "tip": "'그라탕'은 틀린 표기입니다.", "example": "감자 그라탱"},
+  {"id": "zzi07", "point": "loan-food8", "cat": "daily", "tag": "외래어", "level": 2, "source": "manual", "text": "일본 여행에서 {}를 맛보았다.", "options": ["오코노미야키", "오꼬노미야끼"], "answer": "오코노미야키", "rule": "일본어를 옮길 때도 된소리를 쓰지 않아 '오코노미야키'입니다.", "tip": "'오꼬노미야끼'는 틀린 표기입니다.", "example": "오코노미야키 소스"},
+  {"id": "zzi08", "point": "loan-food8", "cat": "daily", "tag": "외래어", "level": 1, "source": "manual", "text": "추운 날에는 뜨끈한 {}가 생각난다.", "options": ["샤부샤부", "샤브샤브"], "answer": "샤부샤부", "rule": "표준 표기는 '샤부샤부'입니다.", "tip": "'샤브샤브'는 틀린 표기입니다.", "example": "해물 샤부샤부"},
+  {"id": "zzi09", "point": "loan-food9", "cat": "daily", "tag": "외래어", "level": 1, "source": "manual", "text": "더운 날 편의점에서 {}를 사 먹었다.", "options": ["슬러시", "슬러쉬"], "answer": "슬러시", "rule": "표준 표기는 '슬러시(slush)'입니다.", "tip": "'sh'가 끝에 오면 '시'로 적습니다. '슬러쉬'는 틀린 표기입니다.", "example": "딸기 슬러시"},
+  {"id": "zzi10", "point": "loan-food9", "cat": "daily", "tag": "외래어", "level": 2, "source": "manual", "text": "제철 재료로 천천히 만드는 {}가 인기다.", "options": ["슬로푸드", "슬로우푸드"], "answer": "슬로푸드", "rule": "표준 표기는 '슬로푸드(slow food)'입니다.", "tip": "'slow'는 '슬로'로 적습니다. '슬로우푸드'는 틀린 표기입니다.", "example": "슬로푸드 운동"},
+  {"id": "zzi11", "point": "loan-food9", "cat": "daily", "tag": "외래어", "level": 1, "source": "manual", "text": "후식으로 달콤한 {}을 잘라 먹었다.", "options": ["멜론", "메론"], "answer": "멜론", "rule": "표준 표기는 '멜론(melon)'입니다.", "tip": "'메론'은 틀린 표기입니다.", "example": "멜론 맛 아이스크림"},
+  {"id": "zzi13", "point": "loan-work8", "cat": "business", "tag": "외래어", "level": 1, "source": "manual", "text": "신입 사원에게 업무 {}을 나눠 주었습니다.", "options": ["매뉴얼", "메뉴얼"], "answer": "매뉴얼", "rule": "표준 표기는 '매뉴얼(manual)'입니다.", "tip": "'메뉴얼'은 틀린 표기입니다. 음식 목록 '메뉴(menu)'와 다릅니다.", "example": "사용 매뉴얼"},
+  {"id": "zzi14", "point": "loan-work8", "cat": "business", "tag": "외래어", "level": 1, "source": "manual", "text": "내일 오전에 신제품 {}이 있습니다.", "options": ["프레젠테이션", "프리젠테이션"], "answer": "프레젠테이션", "rule": "표준 표기는 '프레젠테이션(presentation)'입니다.", "tip": "'프리젠테이션'은 틀린 표기입니다.", "example": "프레젠테이션 자료"},
+  {"id": "zzi15", "point": "loan-work8", "cat": "business", "tag": "외래어", "level": 1, "source": "manual", "text": "여행사에서 제주도 {} 상품을 예약했습니다.", "options": ["패키지", "팩키지"], "answer": "패키지", "rule": "표준 표기는 '패키지(package)'입니다.", "tip": "'팩키지'는 틀린 표기입니다.", "example": "패키지 여행"},
+  {"id": "zzi16", "point": "loan-work8", "cat": "business", "tag": "외래어", "level": 1, "source": "manual", "text": "호텔 {}에 짐을 맡겼습니다.", "options": ["프런트", "프론트"], "answer": "프런트", "rule": "표준 표기는 '프런트(front)'입니다.", "tip": "'프론트'는 틀린 표기입니다.", "example": "프런트 데스크"},
+  {"id": "zzi17", "point": "loan-work9", "cat": "business", "tag": "외래어", "level": 2, "source": "manual", "text": "파일을 공유 {}에 저장해 주세요.", "options": ["디렉터리", "디렉토리"], "answer": "디렉터리", "rule": "표준 표기는 '디렉터리(directory)'입니다.", "tip": "'디렉토리'는 틀린 표기입니다.", "example": "작업 디렉터리"},
+  {"id": "zzi18", "point": "loan-work9", "cat": "business", "tag": "외래어", "level": 1, "source": "manual", "text": "회의 내용을 {} PC로 기록했습니다.", "options": ["태블릿", "타블렛"], "answer": "태블릿", "rule": "표준 표기는 '태블릿(tablet)'입니다.", "tip": "'타블렛'은 틀린 표기입니다.", "example": "태블릿 화면"},
+  {"id": "zzi19", "point": "loan-work9", "cat": "business", "tag": "외래어", "level": 2, "source": "manual", "text": "포스터의 {}를 새로 다듬었습니다.", "options": ["타이포그래피", "타이포그라피"], "answer": "타이포그래피", "rule": "표준 표기는 '타이포그래피(typography)'입니다.", "tip": "'-graphy'는 '-그래피'로 적습니다.", "example": "타이포그래피 강의"},
+  {"id": "zzi20", "point": "loan-work9", "cat": "daily", "tag": "외래어", "level": 2, "source": "manual", "text": "흰 셔츠는 {} 옷차림의 기본이다.", "options": ["베이식한", "베이직한"], "answer": "베이식한", "rule": "표준 표기는 '베이식하다(basic)'입니다.", "tip": "'베이직하다'는 틀린 표기입니다.", "example": "베이식한 디자인"},
+  {"id": "zzi21", "point": "loan-life8", "cat": "daily", "tag": "외래어", "level": 1, "source": "manual", "text": "새로 지은 {}으로 이사했다.", "options": ["맨션", "맨숀"], "answer": "맨션", "rule": "표준 표기는 '맨션(mansion)'입니다.", "tip": "'맨숀'은 틀린 표기입니다.", "example": "고급 맨션"},
+  {"id": "zzi22", "point": "loan-life8", "cat": "daily", "tag": "외래어", "level": 2, "source": "manual", "text": "오래된 창문 {}를 새것으로 바꿨다.", "options": ["새시", "샷시"], "answer": "새시", "rule": "표준 표기는 '새시(sash)'입니다.", "tip": "'샷시'는 틀린 표기입니다.", "example": "알루미늄 새시"},
+  {"id": "zzi23", "point": "loan-life8", "cat": "daily", "tag": "외래어", "level": 1, "source": "manual", "text": "{} 용기는 깨끗이 씻어 분리배출하세요.", "options": ["플라스틱", "프라스틱"], "answer": "플라스틱", "rule": "표준 표기는 '플라스틱(plastic)'입니다.", "tip": "'pl'의 'l'을 'ㄹ'로 살려 '플라'입니다. '프라스틱'은 틀린 표기입니다.", "example": "플라스틱 컵"},
+  {"id": "zzi24", "point": "loan-life8", "cat": "business", "tag": "외래어", "level": 2, "source": "manual", "text": "공장 {}가 고장 나서 수리를 맡겼습니다.", "options": ["컴프레서", "콤푸레샤"], "answer": "컴프레서", "rule": "표준 표기는 '컴프레서(compressor)'입니다.", "tip": "'콤푸레샤'는 틀린 표기입니다.", "example": "에어 컴프레서"},
+  {"id": "zzi25", "point": "loan-life9", "cat": "daily", "tag": "외래어", "level": 2, "source": "manual", "text": "건조한 입술에 {}을 발랐다.", "options": ["바셀린", "와셀린"], "answer": "바셀린", "rule": "표준 표기는 '바셀린(Vaseline)'입니다.", "tip": "'와셀린'은 틀린 표기입니다.", "example": "바셀린 한 통"},
+  {"id": "zzi26", "point": "loan-life9", "cat": "daily", "tag": "외래어", "level": 1, "source": "manual", "text": "여름이라 {} 하나만 입고 운동했다.", "options": ["탱크톱", "탱크탑"], "answer": "탱크톱", "rule": "표준 표기는 '탱크톱(tank top)'입니다.", "tip": "'top'은 '톱'으로 적습니다. '탱크탑'은 틀린 표기입니다.", "example": "흰 탱크톱"},
+  {"id": "zzi27", "point": "loan-life9", "cat": "daily", "tag": "외래어", "level": 1, "source": "manual", "text": "졸업식 꽃다발에 노란 {}가 들어 있었다.", "options": ["프리지어", "후리지아"], "answer": "프리지어", "rule": "표준 표기는 '프리지어(freesia)'입니다.", "tip": "'f'는 'ㅍ'으로 적습니다. '후리지아'는 틀린 표기입니다.", "example": "프리지어 향기"},
+  {"id": "zzi28", "point": "loan-life9", "cat": "daily", "tag": "외래어", "level": 2, "source": "manual", "text": "경찰견으로 {}가 많이 쓰인다.", "options": ["셰퍼드", "세파트"], "answer": "셰퍼드", "rule": "표준 표기는 '셰퍼드(shepherd)'입니다.", "tip": "'세파트'는 틀린 표기입니다.", "example": "저먼 셰퍼드"},
+  {"id": "zzi29", "point": "loan-life10", "cat": "daily", "tag": "외래어", "level": 1, "source": "manual", "text": "동네 피부 {}에 예약했다.", "options": ["클리닉", "크리닉"], "answer": "클리닉", "rule": "표준 표기는 '클리닉(clinic)'입니다.", "tip": "'cl'의 'l'을 살려 '클리'입니다. '크리닉'은 틀린 표기입니다.", "example": "탈모 클리닉"},
+  {"id": "zzi30", "point": "loan-life10", "cat": "daily", "tag": "외래어", "level": 1, "source": "manual", "text": "베네치아에서 {}를 타고 운하를 둘러봤다.", "options": ["곤돌라", "곤도라"], "answer": "곤돌라", "rule": "표준 표기는 '곤돌라(gondola)'입니다.", "tip": "'곤도라'는 틀린 표기입니다.", "example": "스키장 곤돌라"},
+  {"id": "zzi31", "point": "loan-life10", "cat": "daily", "tag": "외래어", "level": 2, "source": "manual", "text": "뉴욕 {}의 야경을 사진에 담았다.", "options": ["맨해튼", "맨하탄"], "answer": "맨해튼", "rule": "표준 표기는 '맨해튼(Manhattan)'입니다.", "tip": "'맨하탄'은 틀린 표기입니다.", "example": "맨해튼 거리"},
+  {"id": "zzi32", "point": "loan-culture3", "cat": "daily", "tag": "외래어", "level": 1, "source": "manual", "text": "그는 {}인데도 실력이 프로 못지않다.", "options": ["아마추어", "아마츄어"], "answer": "아마추어", "rule": "표준 표기는 '아마추어(amateur)'입니다.", "tip": "'ㅊ' 뒤에서는 'ㅠ'를 쓰지 않아 '아마츄어'는 틀린 표기입니다.", "example": "아마추어 대회"},
+  {"id": "zzi33", "point": "loan-culture3", "cat": "daily", "tag": "외래어", "level": 1, "source": "manual", "text": "개그 무대에서 {}이 관객을 웃겼다.", "options": ["코미디언", "코메디언"], "answer": "코미디언", "rule": "표준 표기는 '코미디언(comedian)'입니다.", "tip": "'코미디'처럼 '코미'입니다. '코메디언'은 틀린 표기입니다.", "example": "인기 코미디언"},
+  {"id": "zzi34", "point": "loan-culture3", "cat": "daily", "tag": "외래어", "level": 2, "source": "manual", "text": "미술 시간에 신문지로 {} 작품을 만들었다.", "options": ["콜라주", "콜라쥬"], "answer": "콜라주", "rule": "표준 표기는 '콜라주(collage)'입니다.", "tip": "'ㅈ' 뒤에서는 'ㅠ'를 쓰지 않습니다. '콜라쥬'는 틀린 표기입니다.", "example": "사진 콜라주"},
+  {"id": "zzi35", "point": "loan-culture3", "cat": "daily", "tag": "외래어", "level": 2, "source": "manual", "text": "관악부에서 {}을 맡아 연주했다.", "options": ["트롬본", "트럼본"], "answer": "트롬본", "rule": "표준 표기는 '트롬본(trombone)'입니다.", "tip": "'트럼본'은 틀린 표기입니다.", "example": "트롬본 독주"},
+  {"id": "zzi36", "point": "loan-culture4", "cat": "daily", "tag": "외래어", "level": 1, "source": "manual", "text": "반 친구들과 {} 게임을 하며 몰래 선물을 주었다.", "options": ["마니토", "마니또"], "answer": "마니토", "rule": "표준 표기는 '마니토'입니다.", "tip": "외래어는 된소리로 적지 않습니다. '마니또'는 틀린 표기입니다.", "example": "나의 마니토"},
+  {"id": "zzi37", "point": "loan-culture4", "cat": "daily", "tag": "외래어", "level": 2, "source": "manual", "text": "시험을 앞두고 {} 관리가 중요하다.", "options": ["멘털", "멘탈"], "answer": "멘털", "rule": "표준 표기는 '멘털(mental)'입니다.", "tip": "'멘탈'은 틀린 표기입니다.", "example": "멘털이 강하다."},
+  {"id": "zzi38", "point": "loan-culture4", "cat": "business", "tag": "외래어", "level": 2, "source": "manual", "text": "{} 성장세를 보이는 기업에 투자했습니다.", "options": ["다이내믹한", "다이나믹한"], "answer": "다이내믹한", "rule": "표준 표기는 '다이내믹하다(dynamic)'입니다.", "tip": "'다이나믹하다'는 틀린 표기입니다.", "example": "다이내믹한 무대"},
+  {"id": "zzi39", "point": "loan-culture4", "cat": "daily", "tag": "외래어", "level": 2, "source": "manual", "text": "{} 장면이 이어지는 영화였다.", "options": ["스펙터클한", "스펙타클한"], "answer": "스펙터클한", "rule": "표준 표기는 '스펙터클(spectacle)'입니다.", "tip": "'스펙타클'은 틀린 표기입니다.", "example": "스펙터클한 액션"},
+  {"id": "zzi40", "point": "loan-culture4", "cat": "daily", "tag": "외래어", "level": 2, "source": "manual", "text": "그의 여행기는 한 편의 {} 같았다.", "options": ["오디세이", "오딧세이"], "answer": "오디세이", "rule": "표준 표기는 '오디세이(odyssey)'입니다.", "tip": "'오딧세이'는 틀린 표기입니다.", "example": "우주 오디세이"},
+  {"id": "zzi41", "point": "saisiot-5", "cat": "daily", "tag": "사이시옷", "level": 1, "source": "manual", "text": "시장에서 뜨끈한 {} 한 그릇을 먹었다.", "options": ["순댓국", "순대국"], "answer": "순댓국", "rule": "'순대'와 '국'이 합쳐지며 [꾹]으로 소리 나서 사이시옷을 받칩니다(한글 맞춤법 제30항).", "tip": "'순대국'은 틀린 표기입니다.", "example": "순댓국밥"},
+  {"id": "zzi42", "point": "saisiot-5", "cat": "daily", "tag": "사이시옷", "level": 2, "source": "manual", "text": "제주도에서 {}을 처음 먹어 보았다.", "options": ["갈칫국", "갈치국"], "answer": "갈칫국", "rule": "'갈치'와 '국'이 합쳐지며 된소리가 나서 사이시옷을 받칩니다.", "tip": "'갈치국'은 틀린 표기입니다.", "example": "시원한 갈칫국"},
+  {"id": "zzi43", "point": "saisiot-5", "cat": "daily", "tag": "사이시옷", "level": 2, "source": "manual", "text": "해장으로 {}을 끓였다.", "options": ["황탯국", "황태국"], "answer": "황탯국", "rule": "'황태'와 '국'이 합쳐지며 된소리가 나서 사이시옷을 받칩니다.", "tip": "'황태국'은 틀린 표기입니다.", "example": "황탯국 한 그릇"},
+  {"id": "zzi44", "point": "saisiot-6", "cat": "daily", "tag": "사이시옷", "level": 1, "source": "manual", "text": "{}에 물을 받아 세수했다.", "options": ["세숫대야", "세수대야"], "answer": "세숫대야", "rule": "'세수'와 '대야'가 합쳐지며 [때야]로 소리 나서 사이시옷을 받칩니다.", "tip": "'세수대야'는 틀린 표기입니다.", "example": "세숫대야를 비웠다."},
+  {"id": "zzi45", "point": "saisiot-6", "cat": "daily", "tag": "사이시옷", "level": 1, "source": "manual", "text": "욕실 {}에 비누를 올려 두었다.", "options": ["비눗갑", "비누갑"], "answer": "비눗갑", "rule": "'비누'와 '갑'이 합쳐지며 [깝]으로 소리 나서 사이시옷을 받칩니다.", "tip": "'비누갑'은 틀린 표기입니다.", "example": "플라스틱 비눗갑"},
+  {"id": "zzi46", "point": "saisiot-6", "cat": "daily", "tag": "사이시옷", "level": 1, "source": "manual", "text": "여행에서 돌아오니 {}가 많았다.", "options": ["이야깃거리", "이야기거리"], "answer": "이야깃거리", "rule": "'이야기'와 '거리'가 합쳐지며 [꺼리]로 소리 나서 사이시옷을 받칩니다.", "tip": "'이야기거리'는 틀린 표기입니다.", "example": "좋은 이야깃거리"},
+  {"id": "zzi47", "point": "saisiot-6", "cat": "business", "tag": "사이시옷", "level": 2, "source": "manual", "text": "다음 회의 {}를 미리 정해 주세요.", "options": ["주젯거리", "주제거리"], "answer": "주젯거리", "rule": "'주제'와 '거리'가 합쳐지며 된소리가 나서 사이시옷을 받칩니다.", "tip": "'안줏거리', '이야깃거리'처럼 '주젯거리'입니다.", "example": "토론 주젯거리"},
+  {"id": "zzi48", "point": "saisiot-7", "cat": "daily", "tag": "사이시옷", "level": 2, "source": "manual", "text": "성수기라 {}이 많이 올랐다.", "options": ["비행깃값", "비행기값"], "answer": "비행깃값", "rule": "한자어 '비행기'와 고유어 '값'이 합쳐지며 [깝]으로 소리 나서 사이시옷을 받칩니다.", "tip": "'비행기값'은 틀린 표기입니다.", "example": "비행깃값을 아꼈다."},
+  {"id": "zzi49", "point": "saisiot-7", "cat": "business", "tag": "사이시옷", "level": 2, "source": "manual", "text": "국제 {} 상승으로 기름값이 올랐습니다.", "options": ["원윳값", "원유값"], "answer": "원윳값", "rule": "'원유'와 '값'이 합쳐지며 된소리가 나서 사이시옷을 받칩니다.", "tip": "'최솟값', '결괏값'처럼 '원윳값'입니다.", "example": "원윳값 하락"},
+  {"id": "zzi50", "point": "saisiot-7", "cat": "daily", "tag": "사이시옷", "level": 2, "source": "manual", "text": "산티아고 {}을 걸으며 생각을 정리했다.", "options": ["순롓길", "순례길"], "answer": "순롓길", "rule": "'순례'와 '길'이 합쳐지며 [낄]로 소리 나서 사이시옷을 받칩니다.", "tip": "'순례길'은 틀린 표기입니다.", "example": "순롓길 여행"},
+  {"id": "zzi51", "point": "daily-words31", "cat": "daily", "tag": "잘못 쓰는 말", "level": 1, "source": "manual", "text": "{}를 대고 병에 기름을 부었다.", "options": ["깔때기", "깔대기"], "answer": "깔때기", "rule": "액체를 병에 부을 때 쓰는 도구는 '깔때기'입니다.", "tip": "'깔대기'는 틀린 표기입니다.", "example": "깔때기 모양"},
+  {"id": "zzi52", "point": "daily-words31", "cat": "daily", "tag": "잘못 쓰는 말", "level": 1, "source": "manual", "text": "반찬으로 {} 볶음을 만들었다.", "options": ["마늘종", "마늘쫑"], "answer": "마늘종", "rule": "마늘의 꽃줄기는 '마늘종'입니다.", "tip": "'마늘쫑'은 틀린 표기입니다.", "example": "마늘종 장아찌"},
+  {"id": "zzi53", "point": "daily-words31", "cat": "daily", "tag": "잘못 쓰는 말", "level": 2, "source": "manual", "text": "할머니가 {} 무침을 해 주셨다.", "options": ["무말랭이", "무우말랭이"], "answer": "무말랭이", "rule": "준말 '무'만 표준어로 삼습니다(표준어 규정 제14항).", "tip": "'무우'는 틀린 말이라 '무말랭이'로 씁니다.", "example": "무말랭이 무침"},
+  {"id": "zzi54", "point": "loan-sh", "cat": "daily", "tag": "외래어", "level": 1, "source": "manual", "text": "아기와 엄마의 {}이 정서 발달에 도움이 된다.", "options": ["스킨십", "스킨쉽"], "answer": "스킨십", "rule": "'-ship'은 '-십'으로 적습니다.", "tip": "'리더십', '파트너십'처럼 '스킨십'입니다.", "example": "가벼운 스킨십"},
+  {"id": "zzi55", "point": "su", "cat": "daily", "tag": "잘못 쓰는 말", "level": 2, "source": "manual", "text": "외양간에 {} 한 마리가 태어났다.", "options": ["수송아지", "숫송아지"], "answer": "수송아지", "rule": "수컷을 뜻하는 말은 '수-'로 통일합니다(표준어 규정 제7항). 숫양·숫염소·숫쥐만 예외입니다.", "tip": "'숫송아지'는 틀린 표기입니다.", "example": "수송아지와 암송아지"}
 ];
 
 /** 학습 포인트 이름 (같은 규칙의 문제들은 같은 point로 묶음) */
@@ -1848,7 +1904,7 @@ window.POINT_NAMES = {
   "hanchang": "한창 / 한참",
   "loan-final": "외래어 받침 (케이크, 커피숍)",
   "loan-jyu": "외래어 ㅈ·ㅊ 뒤 (주스, 텔레비전)",
-  "loan-sh": "외래어 -ship·shop (리더십, 워크숍)",
+  "loan-sh": "외래어 -ship·shop (리더십, 워크숍, 스킨십)",
   "loan-vowel": "외래어 모음 (메시지, 액세서리)",
   "honor": "사물·말씀 높임 (있으시다, 나왔습니다)",
   "anjeol": "안절부절못하다",
@@ -2112,7 +2168,21 @@ window.POINT_NAMES = {
   "loan-life6": "외래어 생활 6 (가스레인지, 바이러스, 임플란트)",
   "loan-life7": "외래어 생활 7 (선탠, 페디큐어, 러닝화, 피트니스)",
   "loan-etc7": "외래어 기타 7 (커닝, 애드리브, 팡파르, 서포터스)",
-  "loan-etc8": "외래어 기타 8 (재스민, 쿵후, 판다, 할리우드)"
+  "loan-etc8": "외래어 기타 8 (재스민, 쿵후, 판다, 할리우드)",
+  "loan-food7": "외래어 음식 7 (컵케이크, 마시멜로, 오므라이스, 바비큐)",
+  "loan-food8": "외래어 음식 8 (햄버그스테이크, 그라탱, 오코노미야키, 샤부샤부)",
+  "loan-food9": "외래어 음식 9 (슬러시, 슬로푸드, 멜론)",
+  "loan-work8": "외래어 업무 8 (매뉴얼, 프레젠테이션, 패키지, 프런트)",
+  "loan-work9": "외래어 업무 9 (디렉터리, 태블릿, 타이포그래피, 베이식하다)",
+  "loan-life8": "외래어 생활 8 (맨션, 새시, 플라스틱, 컴프레서)",
+  "loan-life9": "외래어 생활 9 (바셀린, 탱크톱, 프리지어, 셰퍼드)",
+  "loan-life10": "외래어 생활 10 (클리닉, 곤돌라, 맨해튼)",
+  "loan-culture3": "외래어 문화 3 (아마추어, 코미디언, 콜라주, 트롬본)",
+  "loan-culture4": "외래어 문화 4 (마니토, 멘털, 다이내믹하다, 스펙터클하다, 오디세이)",
+  "saisiot-5": "사이시옷 5 (순댓국, 갈칫국, 황탯국)",
+  "saisiot-6": "사이시옷 6 (세숫대야, 비눗갑, 이야깃거리, 주젯거리)",
+  "saisiot-7": "사이시옷 7 (비행깃값, 원윳값, 순롓길)",
+  "daily-words31": "생활 단어 31 (깔때기, 마늘종, 무말랭이)"
 };
 
 /** 오늘의 1분 상식 카드 */
@@ -2401,5 +2471,10 @@ window.DAILY_TIPS = [
     title: "장미빛? 장밋빛!",
     body: "두 말이 합쳐질 때 앞말이 모음으로 끝나고 뒷말 첫소리가 된소리로 나면 <strong>사이시옷</strong>을 받칩니다. 장밋빛, 날갯짓, 결괏값, 안줏거리가 모두 그렇습니다.",
     ex: ['장밋빛 미래', '결괏값을 확인했다.', '마땅한 안줏거리']
+  },
+  {
+    title: "메뉴얼? 매뉴얼!",
+    body: "업무 설명서는 <strong>매뉴얼(manual)</strong>입니다. 음식 목록인 '메뉴(menu)'와 헷갈려 '메뉴얼'로 쓰기 쉽지만 틀린 표기입니다. 발표는 '프레젠테이션', 호텔 안내 데스크는 '프런트'입니다.",
+    ex: ['업무 매뉴얼', '프레젠테이션 자료', '호텔 프런트']
   }
 ];
