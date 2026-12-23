@@ -825,6 +825,7 @@ function finishSession() {
   session.ended = true;
   if (session.results.length > 0) updateStreak();
   if (session.mode === 'daily' && session.results.length === session.questions.length) state.dailyDone = kstDate(0);
+  if (session.results.length === session.questions.length && session.mode !== 'survival') { track('set-done'); requestPersist(); }
   if (session.mode === 'survival') {
     const score = session.results.filter(r => r.correct).length;
     if (score > state.stats.survivalBest) {
@@ -1613,6 +1614,7 @@ function openFixSheet(i) {
 
 function finishProof() {
   if (!proof || proof.done) return;
+  track('proof-done');
   hideSheet();
   proof.done = true;
   let fixed = 0;
@@ -1854,6 +1856,7 @@ function runCheck() {
   if (!checkText.trim()) { showToast('검사할 글을 붙여 넣어 주세요.'); return; }
   if (!CHECK_DICT) CHECK_DICT = buildCheckDict();
   checkHits = findErrors(checkText, CHECK_DICT);
+  trackOncePerDay('check-run');
   renderCheck();
 }
 
@@ -2179,8 +2182,14 @@ function renderThemeCard() {
   const b = (v, label) => `<button class="${t === v ? 'on' : ''}" onclick="setTheme('${v}')">${label}</button>`;
   return `
     <section class="card card-lg">
-      <h3 class="sec-title" style="margin-bottom:8px">🌗 화면 모드</h3>
+      <h3 class="sec-title" style="margin-bottom:8px">⚙️ 설정 · 🌗 화면 모드</h3>
       <div class="seg theme-seg">${b('auto', '기기 설정 따름')}${b('light', '☀️ 밝게')}${b('dark', '🌙 어둡게')}</div>
+      ${METRICS_CODE ? `
+      <div class="row between" style="margin-top:14px;gap:10px">
+        <p class="cap muted" style="line-height:1.6">📊 익명 사용 통계: 며칠 만에 다시 왔는지만 세요. 이름·답안은 보내지 않아요.</p>
+        <button class="chip ${metricsState().optOut ? 'chip-slate' : 'chip-indigo'}" style="flex:none;padding:6px 12px" onclick="setMetricsOptOut(${!metricsState().optOut})">${metricsState().optOut ? '꺼짐' : '켜짐'}</button>
+      </div>` : ''}
+      ${storagePersisted === false ? `<p class="cap muted" style="margin-top:10px;line-height:1.6">🔒 이 브라우저는 기록 보호를 허용하지 않았어요. 아이폰은 사파리 공유 버튼 → '홈 화면에 추가'로 열면 기록이 더 안전해요. 가끔 백업도 해 두세요.</p>` : ''}
     </section>`;
 }
 
@@ -2341,6 +2350,7 @@ function shareResult() {
   const ok = session.results.filter(r => r.correct).length;
   const marks = session.results.map(r => (r.correct ? '🟢' : '🔴')).join('');
   const url = /^https?:/.test(location.protocol) ? location.origin + location.pathname : '';
+  track('share');
   const text = `바른말 톡톡 · ${session.title}\n${marks}\n${ok}/${total} 정답 · 🔥 ${currentStreak()}일 연속${url ? '\n' + url : ''}`;
   if (navigator.share) {
     navigator.share({ text }).catch(() => {});
@@ -2353,6 +2363,7 @@ function shareProof() {
   if (!proof || !proof.done) return;
   const marks = proof.items.filter(u => u.mark && u.mark.corrupt).map(u => (u.state === 'fixed' ? '🟢' : '🔴')).join('');
   const url = /^https?:/.test(location.protocol) ? location.origin + location.pathname : '';
+  track('share');
   const text = `바른말 톡톡 · ✍️ 실전 교정 (${proof.scene.name}${proof.long ? ', 긴 문단' : ''})\n${marks}\n${proof.total}곳 중 ${proof.fixed}곳 바르게 고침 · 🔥 ${currentStreak()}일 연속${url ? '\n' + url : ''}`;
   if (navigator.share) navigator.share({ text }).catch(() => {});
   else copyText(text).then(ok => showToast(ok ? '결과를 복사했어요. 원하는 곳에 붙여 넣으세요.' : '복사하지 못했어요.'));
@@ -2365,11 +2376,70 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
 
+/* =========================================================================
+   17. 익명 사용 통계 + 기록 보호
+   - GoatCounter(무료, 쿠키 없음)로 '몇 번 왔는지'만 셉니다. 개인 정보·답안 내용은 보내지 않습니다.
+   - METRICS_CODE 가 비어 있으면 아무것도 보내지 않습니다. goatcounter.com 에서 만든 코드(예: barunmal)를 넣으세요.
+   - 보내는 이벤트: open(하루 한 번), first-visit, return-d1(다음 날), return-d3(3~6일째), return-d7(7~13일째),
+     return-d30(30~59일째), set-done(10문제 끝까지), proof-done, share, check-run
+   ========================================================================= */
+const METRICS_CODE = '';
+const METRICS_KEY = 'barunmal_metrics';
+function metricsState() {
+  try { return JSON.parse(localStorage.getItem(METRICS_KEY)) || {}; } catch (e) { return {}; }
+}
+function saveMetrics(m) { try { localStorage.setItem(METRICS_KEY, JSON.stringify(m)); } catch (e) { /* 저장 불가 */ } }
+function metricsOn() {
+  return !!METRICS_CODE && location.protocol === 'https:' && !DAY_OFFSET && metricsState().optOut !== true;
+}
+function track(name) {
+  if (!metricsOn()) return;
+  try {
+    const url = `https://${METRICS_CODE}.goatcounter.com/count?p=${encodeURIComponent('ev/' + name)}&t=${encodeURIComponent(name)}&e=true&rnd=${Date.now()}`;
+    if (navigator.sendBeacon) navigator.sendBeacon(url); else new Image().src = url;
+  } catch (e) { /* 통계 실패는 무시 */ }
+}
+/** 하루에 한 번만 보내는 이벤트 */
+function trackOncePerDay(name) {
+  const m = metricsState(); const today = kstDate(0);
+  m.day = m.day || {};
+  if (m.day[name] === today) return;
+  m.day[name] = today; saveMetrics(m); track(name);
+}
+function trackVisit() {
+  const m = metricsState(); const today = kstDate(0);
+  m.sent = m.sent || {};
+  if (!m.first) { m.first = today; saveMetrics(m); track('first-visit'); }
+  const d = Math.round((Date.parse(today) - Date.parse(m.first)) / 86400000);
+  const win = d === 1 ? 'd1' : d >= 3 && d <= 6 ? 'd3' : d >= 7 && d <= 13 ? 'd7' : d >= 30 && d <= 59 ? 'd30' : '';
+  if (win && !m.sent[win]) { m.sent[win] = today; saveMetrics(m); track('return-' + win); }
+  trackOncePerDay('open');
+}
+function setMetricsOptOut(off) {
+  const m = metricsState(); m.optOut = off; saveMetrics(m);
+  showToast(off ? '사용 통계를 보내지 않아요.' : '익명 사용 통계를 보내요.');
+  if (screen === 'PROGRESS') renderProgress();
+}
+
+/* 기록 보호: 브라우저가 저장 공간을 마음대로 지우지 않게 요청 (아이폰은 홈 화면에 추가했을 때 잘 지켜짐) */
+let storagePersisted = null;
+function requestPersist() {
+  try {
+    if (!navigator.storage || !navigator.storage.persist) return;
+    navigator.storage.persisted().then(p => {
+      if (p) { storagePersisted = true; return; }
+      return navigator.storage.persist().then(ok => { storagePersisted = ok; });
+    }).catch(() => {});
+  } catch (e) { /* 지원 안 함 */ }
+}
+
 /* 시작 */
 if (!QUESTIONS.length) {
   document.getElementById('app-main').innerHTML = '<p class="card">questions.js 파일을 불러오지 못했습니다. index.html과 같은 폴더에 있는지 확인하세요.</p>';
 } else {
   render();
+  trackVisit();
+  requestPersist();
 }
 </script>
 </body>
